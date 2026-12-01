@@ -50,6 +50,71 @@ Excel will create a new Pivot Table connected to XLTable.
 
 ------------------------------------------------------------
 
+.. _connection_file:
+
+Sharing a connection file (.odc)
+--------------------------------
+
+Instead of having every user go through the wizard above, an administrator
+can prepare a **connection file** (Office Data Connection, ``.odc``) for each
+cube once and give it to users. The file holds the server address, the
+database and the cube; a user opens it and gets a PivotTable on that cube
+straight away, without typing the server or picking the cube.
+
+**Create the file** (once per cube):
+
+1. Run the wizard from `Adding an Analysis Services data source`_. On the
+   **Select Database and Table** step choose the database, keep
+   **Connect to a specific cube or table** checked and select the cube.
+2. On the last step, **Save Data Connection File and Finish**, give the
+   file a clear name (for example ``XLTable - Sales.odc``) and, optionally,
+   a description and a friendly name — users see them in the list of
+   connections. Click **Finish**. The file is saved to
+   ``Documents\My Data Sources`` by default.
+
+   A connection made earlier can be saved as well: **Data** →
+   **Queries & Connections**, open the connection's **Properties**, and on
+   the **Definition** tab click **Export Connection File**.
+
+3. To make a file for another cube of the same database, copy the
+   ``.odc`` file and replace the cube name in its ``<odc:CommandText>``
+   element with a text editor (the database is ``Initial Catalog`` in
+   ``<odc:ConnectionString>``).
+
+**Distribute the files.** Put them in a network folder or a SharePoint
+library that users can read but not change. A user either opens the file
+from there (double-click) or adds it in Excel: **Data** → **Existing
+Connections** → **Browse for More…** → select the file → **Open**. Copied
+into the user's ``Documents\My Data Sources`` folder, the files appear in
+the **Existing Connections** list. In the **Import Data** window that
+follows, choose **PivotTable Report** and click **OK**.
+
+What to keep in mind:
+
+- **Use the address users connect by.** With Active Directory single
+  sign-on this is the server's DNS name over ``https://``
+  (``https://olap.company.local/``), not an IP address — see
+  :ref:`linux_sso`.
+- **With Active Directory the file is the same for everyone.** Choose
+  **Use Windows Authentication** when creating it: the file holds no
+  credentials, every user signs in as themselves, and what they see is
+  decided by their groups — database visibility
+  (:confval:`GROUP_DATABASES`) and :ref:`cube roles <cube_user_roles>`. A
+  user whose groups do not give access to the file's database or cube gets
+  an access error when opening it.
+- **With a username and password, do not save the password in the file.**
+  The wizard offers **Save password in file**; the password is then stored
+  in the ``.odc`` file unencrypted and anyone who can read the file can
+  use it. Leave it unchecked — Excel asks for the password when the
+  connection is opened.
+- **The file is a template.** A workbook created from it keeps its own copy
+  of the connection, so moving or editing the ``.odc`` file later does not
+  break existing workbooks. To make workbooks pick up changes of the file
+  on refresh (a new server address, for example), check **Always attempt
+  to use this file to refresh data** on the last wizard step.
+
+------------------------------------------------------------
+
 Authentication modes
 ---------------------
 

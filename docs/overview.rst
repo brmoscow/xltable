@@ -106,7 +106,8 @@ built in XLTable Desktop works on the server unchanged (see
      - Local accounts or Active Directory, single sign-on
    * - License
      - Not required
-     - A license file, per named user; a trial license is free
+     - A license file, per named user; Server Evaluation is free for
+       90 days, 10 named users
    * - Clients
      - Excel, the web pivot table, AI assistants (MCP), REST API
      - The same and the SQL endpoint for BI tools; the web pivot table, MCP,
@@ -385,8 +386,9 @@ Testing and purchasing
 - **Try it without installing** — the public demo server:
   https://xltable.com/demo.
 - **Try it on your machine** — the free XLTable Desktop: :doc:`quickstart`.
-- **Pilot the server edition** — a trial license is issued free of charge,
-  see :ref:`obtaining_license`.
+- **Evaluate the server edition** — Server Evaluation: the regular server
+  with all features, free for 90 days, for 10 named users, see
+  :ref:`obtaining_license`.
 
 For pricing see https://xltable.com/#pricing; for testing and purchasing
 contact us by email help@xltable.com or Telegram https://t.me/XLTable.

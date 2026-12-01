@@ -694,15 +694,19 @@ files:
 Obtaining a license
 -------------------
 
-XLTable requires a license file (``.lic``) to serve requests. A trial
-license is issued free of charge:
+XLTable requires a license file (``.lic``) to serve requests. To evaluate
+the server, ask for a **Server Evaluation** license. It is the regular
+XLTable Server with all features, free for 90 days, for 10 named users, and
+it is for evaluation use. After 90 days the server stops answering queries
+until a paid license is uploaded.
 
 1. Install and start XLTable, then open the admin panel at
    ``http://<server>/admin`` (see :ref:`admin_panel`) and go to the
    **License** tab.
 2. Copy the **server id** shown there.
-3. Send it to help@xltable.com or Telegram https://t.me/XLTable — we will
-   issue you a trial license.
+3. Send it to us: the form at https://xltable.com/download-server,
+   help@xltable.com or Telegram https://t.me/XLTable. We send the license
+   file within one business day.
 4. Upload the received ``.lic`` file using the form on the **License** tab.
 
 The **License** tab also shows the current license details and, for licenses

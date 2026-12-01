@@ -62,14 +62,14 @@ Not as a Pivot Table client: of desktop spreadsheets only Excel for Windows
 connects over XMLA. Users without Excel work with the same cubes in the
 browser — see :doc:`reports`.
 
-Is a trial installation on Microsoft Windows available? Why would a Windows server be needed?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Can the server be evaluated on Microsoft Windows? Why would a Windows server be needed?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Yes, a Windows Server distribution is available on request.
 
 Installation instructions: :ref:`install_windows`.
 
-For pilots, Linux deployment is usually simpler. Windows is typically chosen when IT policy requires IIS and Microsoft domain integration.
+For an evaluation, Linux deployment is usually simpler. Windows is typically chosen when IT policy requires IIS and Microsoft domain integration.
 
 How does XLTable perform on large cubes (billions of rows)?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -98,11 +98,15 @@ tool; XLTable itself needs the resources listed in :ref:`system_requirements`.
 Licensing
 ---------
 
-What is the license cost and trial period length?
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+What is the license cost and how long is the evaluation period?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Pricing information is available at:
 https://xltable.com/#pricing
+
+To evaluate the server, ask for a Server Evaluation license: the regular
+server with all features, free for 90 days, for 10 named users. See
+:ref:`obtaining_license`.
 
 How are licensed users counted?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

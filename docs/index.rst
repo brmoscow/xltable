@@ -207,7 +207,7 @@ collect logs for a problem report is described in :doc:`support`.
    .. grid-item-card:: :octicon:`globe;1em` Website
       :link: https://xltable.com
 
-      Product overview, pricing and trial requests.
+      Product overview, pricing and Server Evaluation requests.
 
    .. grid-item-card:: :octicon:`comment-discussion;1em` Telegram
       :link: https://t.me/XLTable
