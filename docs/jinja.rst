@@ -536,6 +536,12 @@ The source alias equals the alias used after the table name in the source's
 
 produces the alias ``sales``, reachable as ``context.sql.sources["sales"]``.
 
+When several sources of one query share the alias — a cube built on one
+table (``relationship=`one-table```) queried without a measure, where each
+dimension source is a separate subquery — the first of them keeps the alias
+and each next one gets the number of its ``--olap_source`` section appended
+after two underscores: ``sales``, ``sales__4``.
+
 user and now
 ^^^^^^^^^^^^
 

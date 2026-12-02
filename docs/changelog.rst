@@ -6,6 +6,19 @@ Stay up to date with the latest releases by following us on
 
 ------------------------------------------------------------
 
+Version 2.1.7 — in progress
+---------------------------
+
+- **Fixed: PivotTable without measures on a cube built on one table** — in a
+  cube whose measures and dimensions read one table under one alias
+  (``relationship=`one-table```, including cubes created by the cube
+  generator), a PivotTable with fields from two or more dimension sources and
+  no measure yet now shows the lists of values. PivotTables with a measure,
+  with a single field, and cubes whose dimensions read their own tables are
+  answered as before.
+
+------------------------------------------------------------
+
 Version 2.1.6 — 2026-11-19
 --------------------------
 
