@@ -9,6 +9,18 @@ Stay up to date with the latest releases by following us on
 Version 2.1.7 — in progress
 ---------------------------
 
+- **Field names in the user's language** — a cube can carry the names of its
+  measures, calculated fields, dimensions, hierarchy levels, hierarchies and
+  field-list folders in several languages. The translations live in their
+  own block at the end of the definition, one block per language:
+  ``--olap_translations en`` followed by lines like
+  ``Сумма продаж = Sales Amount``. Excel shows each user the captions of
+  their Office display language, with no server setting; a name missing from
+  the block is shown as it is. A workbook built in one language opens and
+  refreshes in another, and the field list, PivotTable headers and
+  drillthrough column headers switch to the reader's language on
+  **Refresh**. See :ref:`cube_field_languages`.
+
 - **Fixed: PivotTable without measures on a cube built on one table** — in a
   cube whose measures and dimensions read one table under one alias
   (``relationship=`one-table```, including cubes created by the cube

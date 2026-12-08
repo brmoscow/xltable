@@ -190,6 +190,12 @@ version forward on **Refresh**, so Excel re-reads the cube structure at
 exactly that moment instead of relying on the copy cached inside the
 workbook.
 
+The field list follows the display language of Office when the cube author
+has provided field names in several languages: the same workbook shows
+English captions to a user with English Office and Russian ones to a user
+with Russian Office, and switches on **Refresh** when it moves between them.
+See :ref:`cube_field_languages`.
+
 ------------------------------------------------------------
 
 .. _excel_slicers:

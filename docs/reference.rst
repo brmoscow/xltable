@@ -374,6 +374,42 @@ to share a direct reference to it.
        sum(salesly.qty) as salesly_sum_qty
       FROM db.Sales salesly
 
+.. tag:: olap_translations
+
+   Marks a block with the names of the cube's fields in another language.
+   After the tag comes a two-letter language code; each line of the block is
+   ``Name = Caption``, where ``Name`` is the value of :tag:`translation`
+   (measure, calculated field, dimension attribute, hierarchy level), the
+   value of :tag:`hierarchy` (multi-level hierarchy) or the name of a folder
+   in the field list (the name after :tag:`olap_source` or
+   :tag:`olap_calculated_fields`, or the value of :tag:`folder`). Write one
+   block per language. Excel shows the captions — in the field list, in the
+   PivotTable and in the column headers of a drillthrough sheet — to users
+   whose Office display language matches the code; the names used in queries
+   do not change, and a name missing from the block is shown as it is.
+   See :ref:`cube_field_languages`.
+
+   The block runs to the next ``--olap_*`` tag or to the end of the
+   definition, so place it at the end of the file. Empty lines and lines
+   starting with ``--`` are skipped. The tag is also read when written
+   without the final ``s`` (``--olap_translation``).
+
+   Do not confuse it with :tag:`translation`: ``--translation=`` next to a
+   field sets the field's name, while this block gives that name captions
+   in other languages.
+
+   Syntax: ``--olap_translations <language code>``
+
+   Example:
+
+   .. code-block:: text
+
+      --olap_translations en
+      Сумма продаж = Sales Amount
+      Магазин = Store
+      Даты = Dates
+      Продажи = Sales
+
 .. tag:: olap_user_groups
 
    Marks the beginning of a block listing security groups assigned to a user role.

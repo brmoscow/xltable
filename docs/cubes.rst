@@ -52,8 +52,10 @@ this sequence:
    ...
    --olap_user_role               ← 5. user roles / access rules (optional)
    ...
-   --olap_description             ← 6. semantics for AI agents (optional)
-   --olap_ai_instructions              — always last, see below
+   --olap_translations <lang>     ← 6. field names in other languages (optional)
+   ...
+   --olap_description             ← 7. semantics for AI agents (optional)
+   --olap_ai_instructions              — at the end, see below
    ...
 
 By convention blocks are separated by a blank line (the parser splits the
@@ -390,6 +392,84 @@ Example:
 Place the ``olap_dimensions`` tag before the attribute list, preceded by a SELECT statement to make the script executable. 
 Above the SELECT statement, add the ``olap_source`` tag followed by the dimension name as it should appear in the Excel PivotTable. 
 You can define multiple measure groups and dimensions this way, starting each with olap_source and separating the scripts with a blank line.
+
+
+.. _cube_field_languages:
+
+Field names in several languages
+--------------------------------
+
+When people in the company work in different languages, each of them can see
+the cube's fields in their own language. The translations are written apart
+from the fields, in a block at the end of the definition — one block per
+language:
+
+.. code-block:: text
+
+   --olap_translations en
+   Сумма продаж = Sales Amount
+   Магазин = Store
+   Даты = Dates
+   Год = Year
+   Месяц = Month
+   -- folders of the field list
+   Продажи = Sales
+   Магазины = Stores
+
+   --olap_translations de
+   Сумма продаж = Umsatz
+   Магазин = Filiale
+
+After the :tag:`olap_translations` tag comes a two-letter language code. Each
+line of the block is ``Name = Caption``: on the left the name as the cube
+defines it and on the right the caption in that language. A name is:
+
+- the value of ``translation`` — for a measure, calculated field, dimension
+  attribute or hierarchy level;
+- the value of ``hierarchy`` — for a multi-level hierarchy;
+- the name of a folder in the field list — the name written after
+  ``olap_source`` or ``olap_calculated_fields``, or the value of ``folder``.
+
+A folder and a hierarchy with the same name share one line of the block.
+Empty lines and lines starting with ``--`` are skipped, so the block can
+carry comments. The field definitions themselves stay as they are:
+``--translation=`` next to a field keeps setting the field's name, and the
+block adds captions for that name in other languages.
+
+How it works:
+
+- The value of ``translation`` (and of ``hierarchy``) stays the name of the
+  field: Excel uses it in queries and stores it in the workbook. The block
+  changes only the caption shown to the user.
+- Excel sends the display language of Office with every request, and XLTable
+  answers with the captions of that language. A user with English Office sees
+  ``Sales Amount`` and ``Store``, a user with Russian Office —
+  ``Сумма продаж`` and ``Магазин``. No server setting is needed.
+- A name that is missing from the block of the user's language is shown as
+  it is — a block may translate only part of the cube.
+- The column headers of a drillthrough sheet (double-click on a value) follow
+  the same language.
+- Workbooks travel between languages: a PivotTable built by one user opens
+  and refreshes for a colleague with another language, and after **Refresh**
+  the field list and the PivotTable headers switch to the colleague's
+  language.
+
+A few things keep their text after such a refresh, because Excel stores them
+in the workbook: headers renamed by hand in the PivotTable, the title of a
+slicer that was already inserted, and anything typed on the sheet. A
+drillthrough sheet made earlier gets its columns rebuilt under the new
+headers when it is refreshed in another language. Member values (store
+names, product names, months) are warehouse data and are not translated by
+the block. A ``CUBEMEMBER`` formula, the web application, the REST API and
+MCP show the ``translation`` names.
+
+The language codes are the usual two-letter ones — ``en``, ``de``, ``fr``,
+``es``, ``ru``, ``kk``, ``zh`` and so on; regional variants of a language
+(US and UK English) share one code. A block runs to the next ``--olap_*``
+tag or to the end of the definition. The syntax check reports a line that
+is not ``Name = Caption``, a name that the cube does not have (for example
+after a field or a folder was renamed), a name translated twice and two
+fields with the same caption in one language.
 
 
 .. _member_order:
