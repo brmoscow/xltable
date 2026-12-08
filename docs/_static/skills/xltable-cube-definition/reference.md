@@ -17,7 +17,7 @@ never be backtick-quoted (they would become strings) — use `"..."`.
 
 | Tag | Where | Meaning |
 |-----|-------|---------|
-| `--olap_cube` | once, after the optional CTEs | Start of the cube-level block (calculated fields, cube-level Jinja). At least one line must precede it. |
+| `--olap_cube` | once, after the optional CTEs | Start of the cube-level block (calculated fields, cube-level Jinja). |
 | `--olap_calculated_fields <Folder>` | inside `--olap_cube` | List of calculated fields; value = folder name in Excel. Expressions reference measure aliases (from any measure group) and other calculated aliases; no cycles. |
 | `--olap_jinja` | last tag of `--olap_cube` or of a measure group | Jinja template over `sql_text` / `context`. Everything below it is template. |
 | `--olap_source <Name>` | one per measure group / dimension | Name shown in Excel as the folder of its fields. Followed by `SELECT` on its own line. |

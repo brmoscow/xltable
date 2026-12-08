@@ -21,6 +21,11 @@ Version 2.1.7 — in progress
   drillthrough column headers switch to the reader's language on
   **Refresh**. See :ref:`cube_field_languages`.
 
+- **A cube definition may start with** ``--olap_cube`` — the cube-level block
+  (calculated fields, the cube-level Jinja template) is read wherever it
+  stands above the sources, including the very first line of the definition.
+  A comment or a CTE before it is no longer needed.
+
 - **Fixed: PivotTable without measures on a cube built on one table** — in a
   cube whose measures and dimensions read one table under one alias
   (``relationship=`one-table```, including cubes created by the cube

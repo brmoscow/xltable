@@ -60,10 +60,8 @@ this sequence:
 
 By convention blocks are separated by a blank line (the parser splits the
 text by the ``--olap_*`` markers themselves, so the blank line is a style
-recommendation, not a syntax rule). One real positional rule: at least one
-line — a comment or a CTE — must precede ``--olap_cube``; a definition that
-starts with the tag on its very first line silently loses the cube-level
-block. Refer back to this map as you read the sections below.
+recommendation, not a syntax rule). Refer back to this map as you read the
+sections below.
 
 .. _cube_definition_storage:
 
@@ -463,13 +461,21 @@ names, product names, months) are warehouse data and are not translated by
 the block. A ``CUBEMEMBER`` formula, the web application, the REST API and
 MCP show the ``translation`` names.
 
-The language codes are the usual two-letter ones — ``en``, ``de``, ``fr``,
-``es``, ``ru``, ``kk``, ``zh`` and so on; regional variants of a language
-(US and UK English) share one code. A block runs to the next ``--olap_*``
-tag or to the end of the definition. The syntax check reports a line that
+The language codes are the usual two-letter ones; regional variants of a
+language (US and UK English) share one code. Supported codes: ``ar``,
+``az``, ``be``, ``bg``, ``ca``, ``cs``, ``da``, ``de``, ``el``, ``en``,
+``es``, ``et``, ``fa``, ``fi``, ``fr``, ``he``, ``hi``, ``hu``, ``hy``,
+``id``, ``is``, ``it``, ``ja``, ``ka``, ``kk``, ``ko``, ``ky``, ``lt``,
+``lv``, ``mk``, ``mn``, ``ms``, ``nl``, ``no`` (``nb`` is read the same
+way), ``pl``, ``pt``, ``ro``, ``ru``, ``sk``, ``sl``, ``sq``, ``sv``,
+``tg``, ``th``, ``tk``, ``tr``, ``uk``, ``uz``, ``vi``, ``zh``.
+
+A block runs to the next ``--olap_*`` tag or to the end of the definition.
+The syntax check reports a language code that is not supported, a line that
 is not ``Name = Caption``, a name that the cube does not have (for example
-after a field or a folder was renamed), a name translated twice and two
-fields with the same caption in one language.
+after a field or a folder was renamed), a name translated twice, and two
+fields that end up with the same caption in one language — including a
+caption equal to the name of a field that has no translation.
 
 
 .. _member_order:
@@ -1207,9 +1213,7 @@ filter dropdown lists, drillthrough. Two practical consequences:
   in ClickHouse, ``generate_series`` in PostgreSQL / Greenplum / DuckDB,
   ``GENERATE_DATE_ARRAY`` in BigQuery, ``sequence`` in Trino / Databricks.
 - Do not write ``--`` comments or ``--olap_*`` literals in the zone — a
-  comment would be parsed as a tag and cut the definition (and remember that
-  at least one line must precede ``--olap_cube``, see
-  `Anatomy of a cube definition`_).
+  comment would be parsed as a tag and cut the definition.
 
 CTE as a data source
 ^^^^^^^^^^^^^^^^^^^^

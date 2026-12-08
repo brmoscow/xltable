@@ -52,7 +52,7 @@ Core principle: **write SQL that runs first, then tag it.** Every
 ## Skeleton (fixed top-to-bottom order)
 
 ```sql
--- Sales cube                                   <- at least one line BEFORE --olap_cube
+-- Sales cube                                   <- optional comment line
 --definition_check_on                           <- MANDATORY: server validates before serving
 with calendar as (                              <- optional CTEs, shared by the whole cube
     select day, year, month from db.dates
@@ -222,7 +222,7 @@ Do not copy the `<-` annotations into a real definition.
 
 ## Checklist before delivery
 
-- [ ] A comment or CTE line precedes `--olap_cube`; block order matches the skeleton.
+- [ ] Block order matches the skeleton.
 - [ ] Each source: `--olap_source <Name>` / `SELECT` / `--olap_measures` or `--olap_dimensions` / fields / `FROM <table> <alias>` / `LEFT JOIN ...`.
 - [ ] String literals in backticks — no `'` anywhere in the definition; backticks never quote identifiers; no `FROM`, `--`, `LEFT JOIN`, `--olap_` inside expressions or prose.
 - [ ] Every dimension's `FROM table alias` appears verbatim as `LEFT JOIN table alias` in each fact block that must be sliced by it.
