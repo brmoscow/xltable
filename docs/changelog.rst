@@ -34,6 +34,13 @@ Version 2.1.7 — in progress
   with a single field, and cubes whose dimensions read their own tables are
   answered as before.
 
+- **Fixed: overload protection could reject queries on an idle server** —
+  with a ``MAX_CPU_PERCENT`` threshold set, :confval:`OVERLOAD_GUARD` could
+  occasionally report "CPU usage 100%" and reject data queries for a few
+  seconds while the processor was in fact free. The CPU load is now measured
+  over a window of at least one second, so the threshold fires only under
+  real load. The memory and disk thresholds were not affected.
+
 ------------------------------------------------------------
 
 Version 2.1.6 — 2026-11-19
