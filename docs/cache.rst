@@ -16,8 +16,9 @@ Cache layers
 - **Session response cache** — each session keeps its already-built XMLA
   responses, keyed by the query text, so repeating the same report view does
   not re-run the query. Entries live for ``METADATA_CACHE_TTL`` (600 seconds
-  by default); responses larger than ``RESULT_CACHE_MAX_MB`` are not stored
-  and are rebuilt on every refresh.
+  by default); responses larger than ``RESPONSE_CACHE_MAX_RESULT_MB`` (1 MB
+  by default) are not stored and are rebuilt from the shared SQL result
+  cache on every refresh.
 
 - **Shared SQL result cache** — SQL query results are **shared between
   users**: when several users (or several sessions of one user) produce an
@@ -72,9 +73,9 @@ setting to what it controls; full descriptions are in
    * - :confval:`METADATA_CACHE_TTL`
      - Lifetime (seconds) of cube metadata and cached session responses.
      - 600
-   * - :confval:`RESULT_CACHE_MAX_MB`
+   * - :confval:`RESPONSE_CACHE_MAX_RESULT_MB`
      - A single session response larger than this is not cached.
-     - 16
+     - 1
    * - :confval:`AUTH_CACHE_TIMEOUT`
      - Lifetime (seconds) of a cached authorization.
      - 3600

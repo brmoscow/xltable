@@ -512,21 +512,34 @@ Parameter reference
 
    Default: ``600``
 
-.. confval:: RESULT_CACHE_MAX_MB
+.. confval:: RESPONSE_CACHE_MAX_RESULT_MB
 
-   Query results larger than this size (MB) are not stored in the shared
-   result cache and are rebuilt on every refresh instead. Storing very
-   large results makes all worker processes queue on the cache write, so
-   oversized responses are cheaper to recompute. Set to 0 to disable
-   result caching entirely (metadata is still cached).
+   A single PivotTable response larger than this size (MB) is not stored
+   in the response cache and is rebuilt on every refresh instead. Storing
+   very large responses makes all worker processes queue on the cache
+   write, so oversized responses are cheaper to recompute: the query
+   result still comes from the shared SQL result cache, and only the
+   response is built again. The default of 1 MB holds a PivotTable of
+   several hundred rows. Set to 0 to
+   disable caching of PivotTable responses entirely (metadata is still
+   cached). This is the limit for one response, like
+   :confval:`SQL_CACHE_MAX_RESULT_MB` for the shared SQL result cache.
+   Named :confval:`RESULT_CACHE_MAX_MB` before 2.1.7; the earlier name
+   keeps working.
 
    Example:
 
    .. code-block:: json
 
-      "RESULT_CACHE_MAX_MB": 32
+      "RESPONSE_CACHE_MAX_RESULT_MB": 4
 
-   Default: ``16``
+   Default: ``1`` (``16`` before 2.1.7)
+
+.. confval:: RESULT_CACHE_MAX_MB
+
+   Earlier name of :confval:`RESPONSE_CACHE_MAX_RESULT_MB` (before 2.1.7);
+   still accepted and used when ``RESPONSE_CACHE_MAX_RESULT_MB`` is not
+   set. A server older than 2.1.7 reads only this name.
 
 .. confval:: SQL_CACHE_ENABLED
 
@@ -582,8 +595,8 @@ Parameter reference
 
    A single query result larger than this size (MB) is not stored in the
    shared SQL result cache and is re-read from the database instead.
-   (Not to be confused with :confval:`RESULT_CACHE_MAX_MB`, which caps the
-   cached XMLA response of one session.)
+   (:confval:`RESPONSE_CACHE_MAX_RESULT_MB` is the same limit for the
+   cached PivotTable responses of a session.)
 
    Example:
 

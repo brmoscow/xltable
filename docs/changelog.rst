@@ -59,6 +59,23 @@ Version 2.1.7 — in progress
   stands above the sources, including the very first line of the definition.
   A comment or a CTE before it is no longer needed.
 
+- **Clearer name for the response cache limit** — the setting that caps the
+  size of one cached PivotTable response is now
+  :confval:`RESPONSE_CACHE_MAX_RESULT_MB`, in line with
+  :confval:`SQL_CACHE_MAX_RESULT_MB` of the shared SQL result cache. The
+  earlier name ``RESULT_CACHE_MAX_MB`` keeps working, so an existing
+  ``settings.json`` needs no changes.
+
+- **Response cache keeps responses up to 1 MB by default** — the default of
+  :confval:`RESPONSE_CACHE_MAX_RESULT_MB` is ``1`` instead of ``16``: a
+  PivotTable of several hundred rows is served from the response cache as
+  before, and a larger one is built again from the shared SQL result cache.
+  With many concurrent users the server answers large PivotTables faster:
+  in a test with 100 users and 3 MB responses, 35 PivotTables per second
+  instead of 18. A value set in
+  ``settings.json`` stays in effect; to keep the earlier behaviour, set
+  ``"RESPONSE_CACHE_MAX_RESULT_MB": 16``.
+
 - **Fixed: PivotTable without measures on a cube built on one table** — in a
   cube whose measures and dimensions read one table under one alias
   (``relationship=`one-table```, including cubes created by the cube
