@@ -715,6 +715,32 @@ instead of failing where nothing was sold. When a ``NULL`` input should be
 treated as zero (for example returns that simply did not happen), wrap it in
 ``coalesce(..., 0)``.
 
+.. _cube_empty_cells:
+
+Empty cells
+^^^^^^^^^^^
+
+A measure that is ``NULL`` for a cell is an **empty cell** in the
+PivotTable, not ``0``. A zero returned by the warehouse stays ``0``.
+
+This holds for every source of ``NULL``: a measure group with no rows for
+the cell, a calculated field that returns ``NULL`` (for example
+``nullif(sales_sum_qty, 0)``), a previous-period measure without a previous
+period, a total where the filters leave no rows. In Excel the row and the
+column of such a cell stay in the PivotTable — only the cell is empty.
+
+To show ``0`` where there is no data, wrap the measure in
+``coalesce(..., 0)``. One difference from Analysis Services to keep in mind
+when moving a cube: Analysis Services by default turns a ``NULL`` stored in
+a fact column into ``0``, while ``sum`` over rows that are all ``NULL``
+returns ``NULL`` — an empty cell. Where the zero is wanted, write
+``sum(coalesce(sales.qty, 0))``.
+
+A floating-point ``NaN`` from the warehouse (for example ``0 / 0`` in
+ClickHouse) is treated the same way as ``NULL``: the cell is empty.
+
+The web PivotTable, the REST API and MCP return such a value as ``null``.
+
 Combining measures from different groups (FULL JOIN)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -726,7 +752,8 @@ referenced. Consequences to keep in mind:
 
 - A dimension combination present in one group but not the other produces a
   row where the missing group's measures are ``NULL`` — guard with
-  ``coalesce`` / ``nullif``.
+  ``coalesce`` / ``nullif``. In the PivotTable such a measure is an empty
+  cell (:ref:`cube_empty_cells`).
 - A dimension that only one group is related to is ignored by the other
   group: its measures repeat their total — under the current filters and
   the dimensions the group *is* related to — in every member of that
@@ -911,7 +938,7 @@ Rules:
   equality ``fact.column = calendar.column``.
 - Without any calendar level in the query — not on the axes, not in filters,
   not in slicers — there is nothing to compare with, as with ``ParallelPeriod``
-  of ``[All]`` in Analysis Services; the cell shows ``0`` (see `Limits`_).
+  of ``[All]`` in Analysis Services; the cell is empty (see `Limits`_).
 - Drillthrough on the measure returns the rows of the shifted period.
 
 Share without a dimension: ``--exclude``
@@ -1051,14 +1078,14 @@ Limits
   calendar key: the fact gets no partition pruning, and the two-stage SQL form
   falls back to the classic form for the copy. The key-column form keeps an
   equality join — prefer it on large facts.
-- "Empty" without a calendar level is shown as ``0``, like any measure of a
-  group with no rows.
+- Without a calendar level the measure is an empty cell, like any measure
+  of a group with no rows (:ref:`cube_empty_cells`).
 - "No calendar level in the query" means no level marked :tag:`date`; an
   unmarked level of the same hierarchy does not count — mark every level of
   the calendar hierarchy (the syntax checker warns about the unmarked ones,
   ``CHK_DATE_HIERARCHY_UNTAGGED``): with ``--semi`` an unmarked day level on
-  the axes shows the value only on the last day of the month and ``0`` on the
-  other days.
+  the axes shows the value only on the last day of the month and an empty
+  cell on the other days.
 - Copied source Jinja: only ``alias.`` references are rewritten
   (``sales.`` becomes ``sales__offset_m1y.``); scripts reading
   ``context.sql.sources["sales"]`` do not apply to the copy. A ``replace``
@@ -1088,8 +1115,8 @@ Limits
 - ``--semi``: the "last day with data" is found once for the measure group
   under the current filters, not per member of the other dimensions. For
   daily snapshots this makes no difference; for sparse events (a price that
-  changes once a quarter) a store or product without a row at that day shows
-  ``0`` — keep a daily snapshot or expand the table over the calendar.
+  changes once a quarter) a store or product without a row at that day is
+  empty — keep a daily snapshot or expand the table over the calendar.
 - ``--semi``: drillthrough on the measure returns the rows of the whole period
   of the cell, not only of the last day.
 - ``--semi``: the measure group stays in the classic SQL form (the window needs

@@ -21,6 +21,14 @@ Version 2.1.7 — in progress
   drillthrough column headers switch to the reader's language on
   **Refresh**. See :ref:`cube_field_languages`.
 
+- **Empty cells for measures without data** — a measure that has no value
+  for a cell (the warehouse returned ``NULL``: no rows in the measure group,
+  a calculated field that returns ``NULL``, a previous-period measure
+  without a previous period) is an empty cell in the PivotTable. A zero
+  returned by the warehouse stays ``0``. To show ``0`` where there is no
+  data, wrap the measure in ``coalesce(measure, 0)``. Applies to every cube,
+  with no setting. See :ref:`cube_empty_cells`.
+
 - **A cube definition may start with** ``--olap_cube`` — the cube-level block
   (calculated fields, the cube-level Jinja template) is read wherever it
   stands above the sources, including the very first line of the definition.
