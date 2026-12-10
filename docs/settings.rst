@@ -843,11 +843,33 @@ Parameter reference
    qualifies), as Active Directory administrators expect. Set ``false`` to
    require direct membership only.
 
+   Groups are read from the ``domain_full`` domain once per sign-in and
+   kept for :confval:`AUTH_CACHE_TIMEOUT` seconds. The server asks the
+   controller for the groups the user is a member of, then for the groups
+   those groups are members of, and so on until no new group is found.
+   Since 2.1.7 the time of this lookup depends on the number of the user's
+   own groups, not on the size of the domain. The service account must be
+   able to read the members of every group on the way to an access group,
+   and a chain that passes through a group of another domain of the
+   forest is not followed. Security groups and
+   distribution groups both count. The user's primary group (usually
+   ``Domain Users``) is not in the list — do not use it as an access
+   group. Group names are compared with ``access_groups`` by ``cn``,
+   case-sensitive.
+
+   The connection to the domain controller has fixed time limits
+   (since 2.1.7): 5 seconds to connect and 30 seconds for a reply. When
+   the controller does not answer in time, the sign-in is refused and the
+   reason is written to the server log. A group lookup that takes longer
+   than 3 seconds is logged as a warning.
+
    With the section configured, users can also sign in with their domain
    login and password over HTTP Basic: the password is verified against
    the domain controller (LDAP bind), groups are read from AD and checked
    against ``access_groups``. Repeated failed attempts for a name are
-   throttled to avoid locking the domain account. Put the server behind
+   throttled to avoid locking the domain account; an attempt made while
+   the controller cannot be reached is not counted (since 2.1.7). Put the
+   server behind
    HTTPS and enable ``use_ssl`` when this path is used over the network.
 
    Default: not set

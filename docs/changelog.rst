@@ -39,6 +39,21 @@ Version 2.1.7 — in progress
   fact table for the slicer. Use it on a large warehouse to keep filtering
   fast. See :ref:`excel_slicers`.
 
+- **Fast sign-in in large Active Directory domains** — the groups of a
+  user, nested groups included, are read in a few short requests to the
+  domain controller, and the time depends on the number of the user's own
+  groups, not on the size of the domain. In a test domain with 30,000
+  groups and 20,000 users the lookup for a user with 200 groups takes
+  0.07 s instead of 6.6 s. For groups of the ``domain_full`` domain,
+  ``access_groups``, ``ADMIN_GROUPS`` and group rights in cubes need no
+  changes. A user with more than 1,000 groups
+  gets the complete list. The connection to the controller has
+  time limits (5 s to connect, 30 s for a reply), and a group lookup
+  longer than 3 seconds is written to the server log as a warning. A
+  sign-in by domain password over HTTP Basic made while the controller
+  cannot be reached is not counted as a failed password attempt. See
+  :confval:`CREDENTIAL_ACTIVE_DIRECTORY`.
+
 - **A cube definition may start with** ``--olap_cube`` — the cube-level block
   (calculated fields, the cube-level Jinja template) is read wherever it
   stands above the sources, including the very first line of the definition.
