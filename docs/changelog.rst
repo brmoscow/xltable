@@ -74,6 +74,12 @@ Version 2.1.7 — in progress
   over a window of at least one second, so the threshold fires only under
   real load. The memory and disk thresholds were not affected.
 
+- **Fixed: AI applications stay connected after a settings change with
+  Redis** — with :confval:`CACHE_BACKEND` ``redis``, a change of
+  ``settings.json`` signs users out and keeps the OAuth registrations and
+  tokens of connected AI applications, the same as with the default SQLite
+  cache.
+
 ------------------------------------------------------------
 
 Version 2.1.6 — 2026-11-19
