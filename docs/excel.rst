@@ -215,6 +215,30 @@ quarter under its year. A slicer on a field that also sits in the report
 filter area stays in sync with it: picking a tile updates the filter, as in
 Analysis Services.
 
+**Slicer Settings.** The three check boxes for items with no data in
+**Slicer Settings** (right-click the slicer) work as with Analysis Services,
+for a slicer on a plain field and on a hierarchy level, and are saved with
+the workbook:
+
+- **Hide items with no data** — tiles without data under the current
+  measures and filters are not shown.
+- **Visually indicate items with no data** — tiles without data are greyed
+  out (on by default).
+- **Show items with no data last** — greyed tiles go to the end of the list
+  (on by default). Clear it to keep all tiles in cube order.
+
+**Slicers on a large warehouse.** To grey out or hide the tiles without
+data, Excel asks after every filter change which members of the slicer have
+data under the current measures and filters, and XLTable answers with a
+query against the fact table. On a large fact table this query can take
+longer than the PivotTable itself. To turn the check off, open **Slicer
+Settings**, leave **Hide items with no data** cleared and clear **Visually
+indicate items with no data**. The slicer then lists all members of the
+field in cube order; the list is read from the dimension table, and a filter
+change does not query the fact table for the slicer. Role access filters
+still apply and tiles filter the PivotTable as before. With slicers on
+several levels of a hierarchy, clear the check box in each of them.
+
 .. note::
 
    **Timelines** (**Insert** → **Timeline**) are not supported yet: cube

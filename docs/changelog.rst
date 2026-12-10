@@ -29,6 +29,16 @@ Version 2.1.7 — in progress
   data, wrap the measure in ``coalesce(measure, 0)``. Applies to every cube,
   with no setting. See :ref:`cube_empty_cells`.
 
+- **Slicer Settings: items with no data** — the check boxes **Hide items
+  with no data**, **Visually indicate items with no data** and **Show items
+  with no data last** in **Slicer Settings** work as with Analysis Services,
+  for a slicer on a plain field and on hierarchy levels, and are saved with
+  the workbook. With **Visually indicate items with no data** cleared, the
+  slicer lists all members of the field in cube order, read from the
+  dimension table, and a filter change in the PivotTable does not query the
+  fact table for the slicer. Use it on a large warehouse to keep filtering
+  fast. See :ref:`excel_slicers`.
+
 - **A cube definition may start with** ``--olap_cube`` — the cube-level block
   (calculated fields, the cube-level Jinja template) is read wherever it
   stands above the sources, including the very first line of the definition.
