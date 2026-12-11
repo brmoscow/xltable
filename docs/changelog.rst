@@ -86,6 +86,13 @@ Version 2.1.7 — in progress
   cache — so the space taken by the responses stays within the cap
   under any load.
 
+- **Cache clearing after a data update covers the already-built
+  responses** — ``POST /api/cache/clear`` with the default scope ``sql``
+  clears the shared SQL result cache together with the responses built
+  from it, so a report view opened before the data update shows the new
+  data on the next request. User sessions and cube definitions stay
+  untouched.
+
 - **The SQLite cache stays compact on disk** — with the default SQLite
   cache, the server keeps the journal file next to the cache
   (``cache.db-wal``) small: once a minute it moves the journal into the

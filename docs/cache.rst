@@ -159,8 +159,10 @@ is cleared:
    * - scope
      - Effect
    * - ``sql`` (default)
-     - Only the shared SQL result cache — the right choice after a data
-       update: cube definitions and user sessions stay untouched.
+     - The shared SQL result cache and the already-built responses of the
+       sessions — the right choice after a data update: every report view
+       shows the new data at once, cube definitions and user sessions stay
+       untouched.
    * - ``metadata``
      - Also cached cube definitions and schema lists; users stay signed in.
        Equivalent to **Clear Metadata Cache** in the admin panel — use after
