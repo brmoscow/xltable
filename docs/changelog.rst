@@ -76,6 +76,14 @@ Version 2.1.7 — in progress
   ``settings.json`` stays in effect; to keep the earlier behaviour, set
   ``"RESPONSE_CACHE_MAX_RESULT_MB": 16``.
 
+- **Clearing a large cache does not hold up the other server processes** —
+  with the default SQLite cache, a clearing (after a change of
+  ``settings.json``, from the admin panel or by ``/api/cache/clear``)
+  removes the entries in small portions: the other worker processes keep
+  answering queries meanwhile, a process started during the clearing waits
+  for its turn and starts, and a clearing interrupted by a restart continues
+  from where it stopped.
+
 - **Fixed: PivotTable without measures on a cube built on one table** — in a
   cube whose measures and dimensions read one table under one alias
   (``relationship=`one-table```, including cubes created by the cube
