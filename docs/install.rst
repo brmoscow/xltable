@@ -156,6 +156,41 @@ are kept.
      - Accept the :doc:`License Agreement <license>` without the
        interactive prompt — for scripted first installs.
 
+.. _install_checks:
+
+Checks before the installation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Before it changes anything on the server, the installer checks what it was
+given:
+
+- ``settings.json`` of an existing installation is valid JSON;
+- the certificate and the key (``--cert`` / ``--key``, or the pair the
+  current front already uses) are PEM files, the key has no password and
+  belongs to the certificate;
+- in the ``--auth ad`` mode — the Kerberos realm is known.
+
+On any of these the installer stops with a one-line message that names the
+file and what to fix; nothing on the server has been changed yet, so correct
+the input and run the same command again.
+
+Other findings do not stop the installation — they are printed as warnings
+at the start and repeated in the final summary:
+
+- the certificate is not issued for the server name (``--server-name``) —
+  Excel refuses such a connection, a browser shows a warning;
+- in the ``--auth ad`` mode — the keytab has no entry for this server name
+  in the Kerberos realm of the server; ``--realm`` differs from the realm
+  of an existing ``/etc/krb5.conf``; the server name has no domain part
+  (see :ref:`linux_sso`).
+
+If Apache does not start, the installer prints the last lines of its
+journal, of the common error log and of the site log
+``/var/log/apache2/olap_error.log`` — the line that names the cause is
+there — and what listens on ports 80 and 443. After
+``--migrate-from-nginx``, ``bash install_xltable.sh --rollback`` returns
+the nginx front while you fix the cause.
+
 Migrating an installation from nginx
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -825,8 +860,14 @@ Example structure:
         "domain_full": "company.org",
         "username": "service_olap",
         "password": "...",
-        "access_groups": ["olap_users_all", "olap_users_sales", "olap_users_accounting"]
+        "access_groups": ["olap_users_all", "olap_users_sales", "olap_users_accounting"],
+        "use_ssl": true
     }
+
+``use_ssl`` makes XLTable talk to the domain controller over LDAPS (port
+636). All keys of the section — including nested groups and the
+validation of the controller's certificate — are described under
+:confval:`CREDENTIAL_ACTIVE_DIRECTORY`.
 
 With this section configured, users may also sign in with their domain
 login and password (HTTP Basic): the password is verified against the
@@ -866,11 +907,19 @@ Preparation in your domain (a domain administrator, 30–60 minutes):
 
 1. **DNS name.** Create an internal A-record for the XLTable server, e.g.
    ``olap.company.local`` → the Linux server's IP. Users connect by this
-   name — Kerberos does not work for connections by IP address.
+   name — Kerberos does not work for connections by IP address. Use the
+   same full name in every step below: in the SPN, in the keytab, in the
+   TLS certificate, in ``--server-name`` and in the address users type in
+   Excel. A certificate issued for another name makes Excel refuse the
+   connection; a keytab issued for another name makes every sign-in fail.
 
 2. **Service account.** A regular AD user, e.g. ``svc-xltable``, with a
    non-expiring password; no administrative rights, not used for anything
-   else.
+   else. Turn on **This account supports Kerberos AES 256 bit encryption**
+   in the account's properties (*Account* tab), or run
+   ``Set-ADUser svc-xltable -KerberosEncryptionType AES256``: the keytab of
+   step 4 holds an AES-256 key, and the domain controller must issue
+   tickets of the same type.
 
 3. **SPN.**
 
@@ -900,10 +949,36 @@ Preparation in your domain (a domain administrator, 30–60 minutes):
            --keytab /root/xltable.keytab \
            --cert /etc/ssl/olap.crt --key /etc/ssl/olap.key
 
+   The Kerberos realm — the Active Directory domain in upper case — is
+   derived from the server name (``olap.company.local`` →
+   ``COMPANY.LOCAL``). Pass ``--realm COMPANY.LOCAL`` when it differs, and
+   always when the server name has no domain part: the installer stops
+   before the first step if it cannot tell the realm. The realm goes to
+   ``/etc/krb5.conf``, which the installer creates only when the server
+   has none; an existing file is left as it is, and the final summary
+   prints the realm in effect (``default_realm``). If the server does not
+   use the DNS of the domain, name the domain controller in that file and
+   make sure its name resolves on the server:
+
+   .. code-block:: ini
+
+      [libdefaults]
+          default_realm = COMPANY.LOCAL
+
+      [realms]
+          COMPANY.LOCAL = {
+              kdc = dc1.company.local
+          }
+
+   The installer checks the certificate, the keytab and the realm before it
+   changes anything (:ref:`install_checks`). To replace the keytab or the
+   certificate later, run
+   ``bash install_xltable.sh --front-only --keytab <file>`` (or ``--cert``
+   / ``--key``).
+
    It installs ``libapache2-mod-auth-gssapi``, moves the keytab to
    ``/etc/apache2/xltable.keytab`` (readable by Apache only), creates
-   ``/etc/krb5.conf`` when the server has none (the realm is derived from
-   the server name; ``--realm`` overrides it) and generates the virtual
+   ``/etc/krb5.conf`` when the server has none and generates the virtual
    host below plus a ``<LocationMatch>`` block that lets the OAuth 2.1
    paths of MCP clients (``/mcp``, ``/oauth/authorize``, ``/oauth/continue``,
    ``/oauth/token``, ``/oauth/register``, ``/oauth/revoke``,
@@ -997,6 +1072,72 @@ Notes and limitations:
   exact GSSAPI error when a ticket is rejected; ``klist -k
   /etc/apache2/xltable.keytab`` (package ``krb5-user``) lists the
   principals in the keytab — ``HTTP/<server name>`` must be among them.
+
+When sign-in fails
+""""""""""""""""""
+
+Excel reports every failure the same way — "access denied" or a general
+connection error. The reason is on the server: in the log of the front,
+``/var/log/apache2/olap_error.log``, when the front rejects the user, and
+in the ``log`` folder of XLTable when the front has let the user through.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Message
+     - Cause
+     - What to do
+   * - ``Cannot find KDC for realm "..."``
+     - The realm is misspelled, or the server does not find the domain
+       controller in DNS.
+     - Check ``default_realm`` in ``/etc/krb5.conf``; name the controller
+       in ``[realms]`` (step 5); restart Apache.
+   * - ``Cannot contact any KDC for realm "..."``
+     - The controller's name does not resolve on the server, or port 88 is
+       closed.
+     - Fix name resolution (DNS or ``/etc/hosts``) and the firewall.
+   * - ``Request ticket server HTTP/...@... kvno N not found in keytab;
+       keytab is likely out of date``
+     - The password of the service account was changed after the keytab
+       was issued (every ``ktpass`` run changes it).
+     - Issue the keytab again (step 4) and install it with
+       ``--front-only --keytab``.
+   * - ``Request ticket server HTTP/...@... not found in keytab``
+     - The keytab is issued for another name than the one the clients
+       connect by.
+     - Issue the keytab and the SPN for that name, or connect by the name
+       in the keytab.
+   * - ``... found in keytab but not with enctype rc4-hmac``
+     - The domain controller issues RC4 tickets for the service account,
+       the keytab holds an AES key.
+     - Turn on AES-256 for the service account (step 2); users sign out
+       and in again (or run ``klist purge``).
+   * - ``... found in keytab but cannot decrypt ticket``
+     - The key in the keytab is not the key of the service account.
+     - Issue the keytab again with the ``ktpass`` command of step 4: it
+       sets the account's password and the key together.
+   * - ``An unsupported mechanism was requested``
+     - The client sent NTLM instead of a Kerberos ticket: a browser that
+       is not set up for silent sign-in, a connection by a name without
+       an SPN or by IP address.
+     - Set up the browser (see above) or sign in with the domain login
+       and password.
+   * - ``Client '...' not found in Kerberos database``
+     - The login is not a domain user — for example a local user of
+       ``USERS``, which are not available in this mode.
+     - Sign in with a domain account.
+   * - The access log of the front (``olap_access.log``) shows the user
+       name, the answer is 401, and the XLTable log has no line about
+       this user
+     - ``settings.json`` has no :confval:`TRUSTED_PROXY` with ``header``
+       — the keys of step 6 were removed or the file was replaced.
+     - Add the two keys of step 6 or run the installer with
+       ``--front-only --auth ad``.
+   * - The XLTable log says ``AD user '...' has no access group``
+     - The user is in none of the ``access_groups``.
+     - Add the user to one of the groups in Active Directory, or the
+       group to ``access_groups``.
 
 ------------------------------------------------------------
 
@@ -1272,7 +1413,10 @@ What the shared cache gives you:
      changes to all servers together.
    - Run the **same XLTable version on all servers** and keep their clocks
      synchronized (NTP). The servers read and clear each other's cached
-     entries, so upgrade the servers of a cluster together.
+     entries, so upgrade the servers of a cluster together. After an
+     upgrade from a version before 2.1.7, click **Clear Metadata Cache**
+     once: it removes the responses stored by the earlier version and
+     frees their memory in Redis.
    - The Redis instance must **not be reachable by anyone but the XLTable
      servers**: protect it with a password (``requirepass`` /  ACL), keep it
      on a private network. Cached entries carry session authorization state,

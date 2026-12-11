@@ -6,8 +6,8 @@ Stay up to date with the latest releases by following us on
 
 ------------------------------------------------------------
 
-Version 2.1.7 — in progress
----------------------------
+Version 2.1.7 — 2026-12-11
+--------------------------
 
 - **Field names in the user's language** — a cube can carry the names of its
   measures, calculated fields, dimensions, hierarchy levels, hierarchies and
@@ -53,6 +53,23 @@ Version 2.1.7 — in progress
   sign-in by domain password over HTTP Basic made while the controller
   cannot be reached is not counted as a failed password attempt. See
   :confval:`CREDENTIAL_ACTIVE_DIRECTORY`.
+
+- **Ubuntu installer checks its input before it changes the server** —
+  ``settings.json``, the certificate with its key and, in the ``--auth ad``
+  mode, the Kerberos realm are checked before the first step: on an error
+  the installer stops with a one-line message that names the file and what
+  to fix, and the server is left as it was. A certificate that is not
+  issued for the server name and a keytab for another name or realm are
+  reported as warnings — at the start and again in the final summary, next
+  to the Kerberos realm in effect. If Apache does not start, the installer
+  prints the lines of its logs that name the cause and what listens on
+  ports 80 and 443. See :ref:`install_checks`.
+
+- **Single sign-on on Linux: finding the cause of a failed sign-in** — the
+  installation guide lists the messages of the front's log with their
+  causes and fixes (:ref:`linux_sso`, *When sign-in fails*), and describes
+  the AES setting of the service account and ``/etc/krb5.conf`` for a
+  server outside the domain DNS.
 
 - **A cube definition may start with** ``--olap_cube`` — the cube-level block
   (calculated fields, the cube-level Jinja template) is read wherever it
