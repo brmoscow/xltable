@@ -410,7 +410,6 @@ language:
    Күндер = Dates
    Жыл = Year
    Ай = Month
-   -- folders of the field list
    Сатылым = Sales
    Дүкендер = Stores
 
