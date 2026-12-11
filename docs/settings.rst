@@ -503,9 +503,9 @@ Parameter reference
    the database, so an edited cube definition is picked up automatically
    within this window — no manual cache clearing is required. Set to 0 to
    disable expiry (cache entries then live until the cache is cleared).
-   With ``CACHE_BACKEND: redis`` an already-built response is kept for
-   this period but no longer than 10–20 minutes, whatever the value —
-   see :confval:`RESPONSE_CACHE_MAX_MB`.
+   An already-built response is kept for this period but no longer than
+   10–20 minutes, whatever the value — see
+   :confval:`RESPONSE_CACHE_MAX_MB`.
 
    Example:
 
@@ -540,13 +540,14 @@ Parameter reference
 
 .. confval:: RESPONSE_CACHE_MAX_MB
 
-   Total size cap (MB) of the already-built responses of all sessions,
-   for ``CACHE_BACKEND: redis``. When the cap is reached, a new response
-   is not stored and is rebuilt from the shared SQL result cache on the
-   next request; the stored responses stay as they are, nothing is
-   evicted. Redis removes a response by itself when it expires — after
-   :confval:`METADATA_CACHE_TTL`, at most 10–20 minutes — so the space
-   is freed without any clearing. This is the limit for the whole
+   Total size cap (MB) of the already-built responses of all sessions.
+   When the cap is reached, a new response is not stored and is rebuilt
+   from the shared SQL result cache on the next request; the stored
+   responses stay as they are, nothing is evicted. A response is removed
+   when it expires — after :confval:`METADATA_CACHE_TTL`, at most 10–20
+   minutes — so the space is freed without any clearing: Redis does it
+   by itself, and with the SQLite cache the server removes expired
+   responses in the background once a minute. This is the limit for the whole
    response cache, like :confval:`SQL_CACHE_MAX_MB` for the shared SQL
    result cache; :confval:`RESPONSE_CACHE_MAX_RESULT_MB` limits one
    response.

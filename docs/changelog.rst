@@ -76,14 +76,15 @@ Version 2.1.7 — in progress
   ``settings.json`` stays in effect; to keep the earlier behaviour, set
   ``"RESPONSE_CACHE_MAX_RESULT_MB": 16``.
 
-- **Redis cache: a cap on the cached responses** — with
-  ``CACHE_BACKEND: redis`` the already-built responses of all sessions
-  take no more than :confval:`RESPONSE_CACHE_MAX_MB` (256 MB by default).
-  When the cap is reached, a new response is not stored and is rebuilt
-  from the shared SQL result cache; nothing is evicted. Redis removes a
-  response by itself once it expires (:confval:`METADATA_CACHE_TTL`, at
-  most 10–20 minutes), so the memory taken by the responses stays
-  within the cap under any load.
+- **A cap on the cached responses** — the already-built responses of all
+  sessions take no more than :confval:`RESPONSE_CACHE_MAX_MB` (256 MB by
+  default), with both the SQLite and the Redis cache. When the cap is
+  reached, a new response is not stored and is rebuilt from the shared
+  SQL result cache; nothing is evicted. A response is removed once it
+  expires (:confval:`METADATA_CACHE_TTL`, at most 10–20 minutes) — by
+  Redis itself, or by the server in the background with the SQLite
+  cache — so the space taken by the responses stays within the cap
+  under any load.
 
 - **Clearing a large cache does not hold up the other server processes** —
   with the default SQLite cache, a clearing (after a change of
