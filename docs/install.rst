@@ -1270,6 +1270,9 @@ What the shared cache gives you:
      clears the cache on mismatch — servers with different configurations
      would keep wiping the cache for each other. Deploy configuration
      changes to all servers together.
+   - Run the **same XLTable version on all servers** and keep their clocks
+     synchronized (NTP). The servers read and clear each other's cached
+     entries, so upgrade the servers of a cluster together.
    - The Redis instance must **not be reachable by anyone but the XLTable
      servers**: protect it with a password (``requirepass`` /  ACL), keep it
      on a private network. Cached entries carry session authorization state,
