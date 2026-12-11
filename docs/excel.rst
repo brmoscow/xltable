@@ -192,8 +192,8 @@ workbook.
 
 The field list follows the display language of Office when the cube author
 has provided field names in several languages: the same workbook shows
-English captions to a user with English Office and Russian ones to a user
-with Russian Office, and switches on **Refresh** when it moves between them.
+English captions to a user with English Office and Kazakh ones to a user
+with Kazakh Office, and switches on **Refresh** when it moves between them.
 See :ref:`cube_field_languages`.
 
 ------------------------------------------------------------

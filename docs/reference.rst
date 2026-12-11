@@ -405,10 +405,10 @@ to share a direct reference to it.
    .. code-block:: text
 
       --olap_translations en
-      Сумма продаж = Sales Amount
-      Магазин = Store
-      Даты = Dates
-      Продажи = Sales
+      Сату сомасы = Sales Amount
+      Дүкен = Store
+      Күндер = Dates
+      Сатылым = Sales
 
 .. tag:: olap_user_groups
 

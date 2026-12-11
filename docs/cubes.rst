@@ -405,18 +405,18 @@ language:
 .. code-block:: text
 
    --olap_translations en
-   Сумма продаж = Sales Amount
-   Магазин = Store
-   Даты = Dates
-   Год = Year
-   Месяц = Month
+   Сату сомасы = Sales Amount
+   Дүкен = Store
+   Күндер = Dates
+   Жыл = Year
+   Ай = Month
    -- folders of the field list
-   Продажи = Sales
-   Магазины = Stores
+   Сатылым = Sales
+   Дүкендер = Stores
 
    --olap_translations de
-   Сумма продаж = Umsatz
-   Магазин = Filiale
+   Сату сомасы = Umsatz
+   Дүкен = Filiale
 
 After the :tag:`olap_translations` tag comes a two-letter language code. Each
 line of the block is ``Name = Caption``: on the left the name as the cube
@@ -441,8 +441,8 @@ How it works:
   changes only the caption shown to the user.
 - Excel sends the display language of Office with every request, and XLTable
   answers with the captions of that language. A user with English Office sees
-  ``Sales Amount`` and ``Store``, a user with Russian Office —
-  ``Сумма продаж`` and ``Магазин``. No server setting is needed.
+  ``Sales Amount`` and ``Store``, a user with Kazakh Office —
+  ``Сату сомасы`` and ``Дүкен``. No server setting is needed.
 - A name that is missing from the block of the user's language is shown as
   it is — a block may translate only part of the cube.
 - The column headers of a drillthrough sheet (double-click on a value) follow

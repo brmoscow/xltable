@@ -14,7 +14,7 @@ Version 2.1.7 — 2026-12-11
   field-list folders in several languages. The translations live in their
   own block at the end of the definition, one block per language:
   ``--olap_translations en`` followed by lines like
-  ``Сумма продаж = Sales Amount``. Excel shows each user the captions of
+  ``Сату сомасы = Sales Amount``. Excel shows each user the captions of
   their Office display language, with no server setting; a name missing from
   the block is shown as it is. A workbook built in one language opens and
   refreshes in another, and the field list, PivotTable headers and
