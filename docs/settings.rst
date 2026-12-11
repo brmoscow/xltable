@@ -503,6 +503,9 @@ Parameter reference
    the database, so an edited cube definition is picked up automatically
    within this window — no manual cache clearing is required. Set to 0 to
    disable expiry (cache entries then live until the cache is cleared).
+   With ``CACHE_BACKEND: redis`` an already-built response is kept for
+   this period but no longer than 10–20 minutes, whatever the value —
+   see :confval:`RESPONSE_CACHE_MAX_MB`.
 
    Example:
 
@@ -534,6 +537,29 @@ Parameter reference
       "RESPONSE_CACHE_MAX_RESULT_MB": 4
 
    Default: ``1`` (``16`` before 2.1.7)
+
+.. confval:: RESPONSE_CACHE_MAX_MB
+
+   Total size cap (MB) of the already-built responses of all sessions,
+   for ``CACHE_BACKEND: redis``. When the cap is reached, a new response
+   is not stored and is rebuilt from the shared SQL result cache on the
+   next request; the stored responses stay as they are, nothing is
+   evicted. Redis removes a response by itself when it expires — after
+   :confval:`METADATA_CACHE_TTL`, at most 10–20 minutes — so the space
+   is freed without any clearing. This is the limit for the whole
+   response cache, like :confval:`SQL_CACHE_MAX_MB` for the shared SQL
+   result cache; :confval:`RESPONSE_CACHE_MAX_RESULT_MB` limits one
+   response.
+
+   Example:
+
+   .. code-block:: json
+
+      "RESPONSE_CACHE_MAX_MB": 512
+
+   Default: ``256``. A non-numeric or non-positive value falls back to
+   the default with an error logged (to turn the response cache off, set
+   :confval:`RESPONSE_CACHE_MAX_RESULT_MB` to 0).
 
 .. confval:: RESULT_CACHE_MAX_MB
 

@@ -18,7 +18,10 @@ Cache layers
   not re-run the query. Entries live for ``METADATA_CACHE_TTL`` (600 seconds
   by default); responses larger than ``RESPONSE_CACHE_MAX_RESULT_MB`` (1 MB
   by default) are not stored and are rebuilt from the shared SQL result
-  cache on every refresh.
+  cache on every refresh. With the Redis backend the responses of all
+  sessions together take no more than ``RESPONSE_CACHE_MAX_MB`` (256 MB by
+  default): when the cap is reached, new responses are not stored until
+  earlier ones expire, and Redis removes expired responses by itself.
 
 - **Shared SQL result cache** — SQL query results are **shared between
   users**: when several users (or several sessions of one user) produce an
@@ -76,6 +79,9 @@ setting to what it controls; full descriptions are in
    * - :confval:`RESPONSE_CACHE_MAX_RESULT_MB`
      - A single session response larger than this is not cached.
      - 1
+   * - :confval:`RESPONSE_CACHE_MAX_MB`
+     - Total size cap of the session responses (Redis backend).
+     - 256
    * - :confval:`AUTH_CACHE_TIMEOUT`
      - Lifetime (seconds) of a cached authorization.
      - 3600
