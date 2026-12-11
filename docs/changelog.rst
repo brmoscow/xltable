@@ -86,6 +86,12 @@ Version 2.1.7 — in progress
   cache — so the space taken by the responses stays within the cap
   under any load.
 
+- **The SQLite cache stays compact on disk** — with the default SQLite
+  cache, the server keeps the journal file next to the cache
+  (``cache.db-wal``) small: once a minute it moves the journal into the
+  cache file in the background and trims it. After a period of heavy load
+  the journal takes at most 64 MB, and a restart of the server is quick.
+
 - **Clearing a large cache does not hold up the other server processes** —
   with the default SQLite cache, a clearing (after a change of
   ``settings.json``, from the admin panel or by ``/api/cache/clear``)
