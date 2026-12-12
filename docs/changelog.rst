@@ -17,6 +17,12 @@ Version 2.1.8 — in progress
   ``update_xltable.sh`` from the new ``install_ubuntu.zip``. See
   :ref:`linux_upgrade`.
 
+- **Search on any level of a hierarchy in the Excel filter dropdown** — in
+  the filter dropdown of a hierarchy Excel offers a list of levels next to
+  the search box. The search runs on the level chosen there — a city or a
+  store inside ``Geography``, a quarter or a month inside ``Dates`` — and
+  the members found are shown in the tree under their parents.
+
 ------------------------------------------------------------
 
 Version 2.1.7 — 2026-12-11
