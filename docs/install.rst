@@ -256,21 +256,31 @@ Example of a minimal settings.json:
    :ref:`settings_schema`).
 
 
+.. _linux_upgrade:
+
 Upgrading version
 ^^^^^^^^^^^^^^^^^
 
-Copy the new distribution zip to the server (remove or replace any previous zip first):
+Copy the new distribution zip and the installer scripts that come with it to
+the server (remove or replace any previous zip first):
 
 .. code-block:: bash
 
-   scp xltable-*-ubuntu.zip user@server:/usr/olap/
+   scp xltable-*-ubuntu.zip install_ubuntu.zip user@server:/usr/olap/
 
-Run the update script:
+Unpack the new scripts and run the update script:
 
 .. code-block:: bash
 
    cd /usr/olap
+   unzip -o install_ubuntu.zip
    bash update_xltable.sh
+
+.. important::
+
+   Always run the ``update_xltable.sh`` that comes with the new version.
+   The script of version 2.1.7 and earlier replaces the whole application
+   folder, the ``data/`` folder included.
 
 The script will:
 
@@ -278,9 +288,12 @@ The script will:
 - Back up ``settings.json``, the ``.lic`` license file and the local cubes
   folder (:confval:`CUBES_FOLDER`, default ``cubes/``) to
   ``/usr/olap/backup_<timestamp>/``
-- Stop the service and replace the xltable installation
+- Stop the service and replace the xltable installation; the ``data/``
+  folder inside it (a DuckDB database file, Parquet or CSV files) stays in
+  place with its owner and is not copied to the backup (from version 2.1.8)
 - Restore the backed-up config, license files and local cubes
-- Set file ownership to the service user from the supervisor config
+- Set file ownership of the replaced files to the service user from the
+  supervisor config
 - Restart the service and show its status
 
 The backup folder is kept after the update — remove it once you have

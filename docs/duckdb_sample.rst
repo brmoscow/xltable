@@ -110,7 +110,8 @@ Download :download:`duckdb_sample.sql <duckdb_sample.sql>` and run it to
 create the database file. Place the file where the XLTable service can read
 it, e.g. ``/usr/olap/data/`` on Linux — outside the application folder
 ``/usr/olap/xltable``, which the update script replaces (only ``setting/``, the
-license and the cubes folder survive an update).
+license, the cubes folder and, from version 2.1.8, the ``data/`` subfolder
+survive an update).
 
 **Option A — DuckDB CLI**
 

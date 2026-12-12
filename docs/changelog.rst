@@ -6,6 +6,19 @@ Stay up to date with the latest releases by following us on
 
 ------------------------------------------------------------
 
+Version 2.1.8 — in progress
+---------------------------
+
+- **Ubuntu update keeps the data folder** — ``update_xltable.sh`` leaves the
+  ``data/`` folder of the installation (``/usr/olap/xltable/data``) in place:
+  a DuckDB database file and Parquet or CSV files stored there are kept
+  across updates with their owner, together with ``settings.json``, the
+  license and the cubes folder. Run the update with the
+  ``update_xltable.sh`` from the new ``install_ubuntu.zip``. See
+  :ref:`linux_upgrade`.
+
+------------------------------------------------------------
+
 Version 2.1.7 — 2026-12-11
 --------------------------
 

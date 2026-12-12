@@ -280,7 +280,9 @@ single file readable by the XLTable service account.
 ``database`` is the path to the ``.duckdb`` file (use an absolute path).
 Keep the file **outside** the application folder ``/usr/olap/xltable``: the
 Ubuntu update script replaces that folder and preserves only ``setting/``,
-the license and the cubes folder — a database file inside it is lost on update.
+the license, the cubes folder and, from version 2.1.8, the ``data/``
+subfolder — a database file elsewhere inside it is lost on update (see
+:ref:`linux_upgrade`).
 ``read_only`` is optional and defaults to ``true``; keep it enabled so that
 several XLTable worker processes can open the same file simultaneously.
 A ready-to-run sample database script is described in :doc:`duckdb_sample`.
