@@ -27,8 +27,10 @@ taken from it and no sign-in page appears. The free edition opens the page
 without a sign-in.
 
 The start page lists the user's own saved reports (an administrator sees
-everyone's); **New pivot** picks the database (on a multi-database server) and
-the cube and opens the builder.
+everyone's). The list also shows dashboards built by AI assistants, marked
+**Dashboard** in the **Type** column (see :ref:`dashboards`); a dashboard row
+has **Open**, **Copy link** and **Delete**. **New pivot** picks the database
+(on a multi-database server) and the cube and opens the builder.
 
 The browsers: Chrome, Edge and Yandex Browser 80+, Firefox ESR.
 

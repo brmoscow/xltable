@@ -80,7 +80,8 @@ Working with cubes
       :link-type: doc
 
       Ask questions in plain language — Claude and other MCP clients
-      answer from the same cubes as Excel; the same cubes over
+      answer from the same cubes as Excel, and can build
+      :doc:`dashboards <dashboards>` on them; the same cubes over
       :doc:`REST <api>` for scripts and portals.
 
    .. grid-item-card:: :octicon:`graph;1em` BI tools (SQL endpoint)
@@ -183,7 +184,8 @@ Why XLTable?
 - Centralized semantic layer: dimensions, measures, hierarchies, calculated fields
 - One model, every client: the same cube answers Excel Pivot Tables, the
   :doc:`pivot table in the browser <reports>`, AI assistants
-  (:doc:`MCP connector <mcp>`) and BI tools (:doc:`SQL endpoint
+  (:doc:`MCP connector <mcp>`, including :doc:`dashboards built by AI
+  <dashboards>`) and BI tools (:doc:`SQL endpoint
   <sql_endpoint>`) — with the same numbers and the same access rights
 - Code-first: cube definitions are plain SQL files — keep them in Git, review
   changes in pull requests, deploy through your CI/CD flow
@@ -238,6 +240,7 @@ documentation as a single file — see :doc:`ai`.
    excel
    Large results and file export <export>
    reports
+   dashboards
    AI assistants (MCP) <mcp>
    BI tools (SQL endpoint) <sql_endpoint>
    api

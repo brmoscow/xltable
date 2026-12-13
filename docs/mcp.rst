@@ -48,6 +48,12 @@ Tools
      - Analytical operators: the engine computes the comparison, ranking,
        time series, deviation or the drivers of a change, the assistant only
        interprets — see `Analytical operators`_.
+   * - ``get_dashboard_guide``, ``check_dashboard``, ``save_dashboard``,
+       ``get_dashboard``
+     - Dashboards built by AI: the assistant reads the format, checks a
+       dashboard document against the cubes, saves it on the server and
+       returns a link — see :ref:`dashboards`. Available when the license
+       includes web reports (always in the free edition).
    * - ``list_warehouse_tables``
      - Folder cube source only: lists the tables and views of the connected
        warehouse — names only, optionally filtered by a substring. The chat

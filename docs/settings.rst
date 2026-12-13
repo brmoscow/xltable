@@ -197,6 +197,20 @@ Parameter reference
 
       "REPORTS_FOLDER": "D:/xltable/reports"
 
+.. confval:: DASHBOARDS_FOLDER
+
+   Folder with the dashboards built by AI assistants: one JSON file per
+   dashboard, written atomically; the server creates the folder on the first
+   save. A relative path is resolved from the application root (the server
+   working directory). Default: ``dashboards``. Several servers behind a load
+   balancer must share this folder (a network share). See :ref:`dashboards`.
+
+   Example:
+
+   .. code-block:: json
+
+      "DASHBOARDS_FOLDER": "D:/xltable/dashboards"
+
 .. confval:: WRITE_LOG
 
    Enables debug logging of XLTable operations (MDX, generated SQL, Jinja

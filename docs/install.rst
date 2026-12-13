@@ -285,19 +285,27 @@ Unpack the new scripts and run the update script:
 The script will:
 
 - Verify the zip integrity
-- Back up ``settings.json``, the ``.lic`` license file and the local cubes
-  folder (:confval:`CUBES_FOLDER`, default ``cubes/``) to
+- Back up ``settings.json``, the ``.lic`` license file, the local cubes
+  folder (:confval:`CUBES_FOLDER`, default ``cubes/``) and the folders of
+  saved web reports and dashboards (:confval:`REPORTS_FOLDER`,
+  :confval:`DASHBOARDS_FOLDER`; from version 2.1.8) to
   ``/usr/olap/backup_<timestamp>/``
 - Stop the service and replace the xltable installation; the ``data/``
   folder inside it (a DuckDB database file, Parquet or CSV files) stays in
   place with its owner and is not copied to the backup (from version 2.1.8)
-- Restore the backed-up config, license files and local cubes
+- Restore the backed-up config, license files, local cubes, saved web
+  reports and dashboards
 - Set file ownership of the replaced files to the service user from the
   supervisor config
 - Restart the service and show its status
 
 The backup folder is kept after the update — remove it once you have
 confirmed the new version works.
+
+If the folder of saved web reports or dashboards is a symbolic link placed
+inside the installation folder (outside ``data/``), the script stops before
+changing anything and prints the real path of the folder: put that path into
+``settings.json`` and run the update again.
 
 .. _service_management:
 

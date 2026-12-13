@@ -235,6 +235,33 @@ document is the specification of ``POST /api/pivot``; the ``charts`` part is
 the presentation (sort, totals, expanded members). The routes need the
 ``web`` license feature.
 
+Dashboards built by AI
+----------------------
+
+:doc:`Dashboards <dashboards>` built by AI assistants are JSON documents in
+:confval:`DASHBOARDS_FOLDER`, available through the API in the same way:
+
+- ``GET /api/dashboards`` — ``{"dashboards": [...]}``: the calling user's
+  dashboards (an administrator gets everyone's), each with ``id``, ``title``, ``owner``, ``cubes``,
+  ``database``, ``created``, ``updated`` and ``can_edit``;
+- ``POST /api/dashboards`` — create (the body is the document, ``owner`` and
+  the timestamps are set by the server); answers ``201`` with
+  ``{"id", "dashboard", "can_edit"}``;
+- ``GET /api/dashboards/<id>`` — ``{"id", "dashboard", "can_edit"}``;
+- ``PUT /api/dashboards/<id>`` — replace the document, ``DELETE`` — delete:
+  the owner or an administrator (:confval:`ADMIN_GROUPS`) only, others get
+  ``403``;
+- ``POST /api/dashboards/<id>/data`` — the rows of one dataset, in the
+  format of the ``query_cube`` answer. The body is ``{"dataset", "params"}``:
+  the dataset name and, optionally, values of the params the dashboard
+  declares. The query is taken from the saved document; a request cannot
+  carry its own query.
+
+Reading a dashboard is open to every authenticated user: the data is cut by
+the user's own roles and access filters. A malformed document or an unknown
+dataset or param answers ``400``, an unknown dashboard ``404``. The routes
+need the ``web`` license feature.
+
 .. _api_cubes_page:
 
 Cube status for analysts

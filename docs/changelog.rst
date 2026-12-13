@@ -9,11 +9,24 @@ Stay up to date with the latest releases by following us on
 Version 2.1.8 — in progress
 ---------------------------
 
+- **Dashboards built by AI** — an AI assistant connected through MCP builds
+  a dashboard on your cubes and publishes it on the XLTable server: declared
+  datasets plus a page with any layout and charts. You get a link; the
+  dashboard is live, stays inside your network, and every viewer sees the
+  data their own access rights allow. Dashboards appear in the **Reports**
+  list next to the pivot reports; **Sources** shows the cube queries behind
+  each one. Four new MCP tools: ``get_dashboard_guide``,
+  ``check_dashboard``, ``save_dashboard``, ``get_dashboard``; the documents
+  are stored in :confval:`DASHBOARDS_FOLDER` and available through
+  ``/api/dashboards``. See :ref:`dashboards`.
+
 - **Ubuntu update keeps the data folder** — ``update_xltable.sh`` leaves the
   ``data/`` folder of the installation (``/usr/olap/xltable/data``) in place:
   a DuckDB database file and Parquet or CSV files stored there are kept
   across updates with their owner, together with ``settings.json``, the
-  license and the cubes folder. Run the update with the
+  license, the cubes folder and the folders of saved web reports and
+  dashboards (:confval:`REPORTS_FOLDER`, :confval:`DASHBOARDS_FOLDER`).
+  Run the update with the
   ``update_xltable.sh`` from the new ``install_ubuntu.zip``. See
   :ref:`linux_upgrade`.
 
