@@ -256,7 +256,8 @@ teammates rather than parallel worlds:
   the same names ``describe_cube`` uses, plus a ready-made specification
   that reproduces the same slice through ``query_cube``. Typical prompts:
   *“Explain this number”*, *“Continue my analysis”*, *“Do your figures match
-  my Pivot Table?”*. If no pivot has been queried yet, the tool says so
+  my Pivot Table?”*, *“Make a dashboard from my pivot”* (see
+  :ref:`dashboards`). If no pivot has been queried yet, the tool says so
   explicitly instead of failing. With several workbooks open, the most
   recent pivot wins; closing a workbook does not lose the context.
 

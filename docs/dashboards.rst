@@ -51,6 +51,14 @@ Building a dashboard
 #. Open the link the assistant returns, and ask the assistant for changes in
    the same conversation — it updates the same dashboard.
 
+You can start from the Pivot Table you have open in Excel: *“make a dashboard
+from my pivot”*. The assistant calls ``get_pivot_context`` (see
+:ref:`mcp_pivot_context`), takes the cube, the fields and the filters of your
+last Pivot Table query and declares the same slice as a dataset, so the
+dashboard shows the figures your Pivot Table shows; the filters of the pivot
+can become filters of the dashboard. The context is per user: the assistant
+sees your own last pivot, not anyone else's.
+
 The assistant uses four tools:
 
 .. list-table::
