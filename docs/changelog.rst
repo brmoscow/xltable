@@ -6,8 +6,8 @@ Stay up to date with the latest releases by following us on
 
 ------------------------------------------------------------
 
-Version 2.1.8 — in progress
----------------------------
+Version 2.1.8 — 2026-12-14
+--------------------------
 
 - **Dashboards built by AI** — an AI assistant connected through MCP builds
   a dashboard on your cubes and publishes it on the XLTable server: declared
