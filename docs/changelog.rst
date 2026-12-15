@@ -34,7 +34,13 @@ Version 2.1.8 — 2026-12-14
   the filter dropdown of a hierarchy Excel offers a list of levels next to
   the search box. The search runs on the level chosen there — a city or a
   store inside ``Geography``, a quarter or a month inside ``Dates`` — and
-  the members found are shown in the tree under their parents.
+  the members found are shown in the tree under their parents. The filter
+  takes exactly the members found and ticked, in every branch of the tree.
+  When all members are ticked one by one, the filter is the same as **All**.
+
+- **StarRocks: filter search ignores letter case in any alphabet** — the
+  search in the Excel filter dropdown finds names in Cyrillic and other
+  non-Latin scripts whatever the case of the letters.
 
 ------------------------------------------------------------
 
