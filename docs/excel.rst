@@ -317,6 +317,43 @@ list, with the search box of the filter dropdown, or with slicers.
 
 ------------------------------------------------------------
 
+.. _excel_unsupported_expressions:
+
+Requests that are not supported yet
+-----------------------------------
+
+XLTable answers the requests an Excel PivotTable sends: items selected in
+filters, fields on rows and columns, expanding and collapsing, drill-through.
+When a request contains an expression outside this set, the server answers
+with the message *This request is not supported yet* instead of data, and
+writes the expression it did not recognise to the server log. The message
+appears in these cases:
+
+- **An item name with square brackets, or with a round bracket that has no
+  pair** — ``Milk [1L]``, ``1) Food`` — when such an item is selected in the
+  **Filters** area, expanded, or drilled through. Names with paired round
+  brackets, such as ``Milk (1L)``, work. Replace the brackets in the SQL
+  expression of the dimension, for example
+  ``replace(replace(products.name, '[', '('), ']', ')')``.
+- **Cube formulas with sets** — ``CUBESET``, ``CUBESETCOUNT`` and
+  ``CUBERANKEDMEMBER`` — and cube formulas that name a member without its key:
+  ``[dimension].[Model].[Product Gamma]`` instead of
+  ``[dimension].[Model].&[Product Gamma]``. Excel shows ``#N/A`` in the cell.
+- **CUBEVALUE with a field item** — for example
+  ``=CUBEVALUE("conn","[Measures].[Sales Amount]","[dimension].[Region].&[North]")``
+  — and a PivotTable turned into formulas with **OLAP Tools** → **Convert to
+  Formulas**. Excel shows ``#N/A`` in the cells with values. ``CUBEMEMBER``
+  with a member key and ``CUBEVALUE`` with a measure alone work. Keep such
+  figures in a PivotTable.
+- **Calculated measures, calculated members and named sets** created in Excel
+  (**PivotTable Analyze** → **OLAP Tools**). Define calculated fields in the
+  cube instead, see :ref:`calculated_fields`.
+- **MDX written by hand or sent by another client** with functions such as
+  ``Except``, ``Order``, ``Descendants``, a range of members ``{a:b}``, or
+  keywords in lower case.
+
+------------------------------------------------------------
+
 Expanding and collapsing fields
 -------------------------------
 

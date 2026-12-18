@@ -56,6 +56,17 @@ Version 2.1.8 — 2026-12-14
   by selecting items in the list, with the search box of the filter dropdown,
   or with slicers. See :ref:`excel_unsupported_filters`.
 
+- **A clear message for requests that are not supported yet** — a request
+  with an expression XLTable does not handle gets the message *This request
+  is not supported yet* instead of data, and the server log names the
+  expression. This covers an item whose name has square brackets when it is
+  selected in the **Filters** area, expanded or drilled through,
+  ``CUBEVALUE`` with a field item and **Convert to Formulas**, cube formulas
+  with sets or with a member name without a key, calculated members and
+  named sets created in Excel, and MDX from other clients with functions
+  such as ``TopCount`` or ``Except``. See
+  :ref:`excel_unsupported_expressions`.
+
 ------------------------------------------------------------
 
 Version 2.1.7 — 2026-12-11
