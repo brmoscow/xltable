@@ -298,9 +298,22 @@ selected item and then applies the resulting filter to the field.
 .. note::
 
    Items of a field come in the order the server returns them — alphabetical by
-   text, the same as with Analysis Services — and **Label Filters** compare
-   that text. Dates in ISO form and month names with a number sort naturally;
-   see :ref:`member_order` for the cube-side recipes.
+   text, the same as with Analysis Services. Dates in ISO form and month names
+   with a number sort naturally; see :ref:`member_order` for the cube-side
+   recipes.
+
+------------------------------------------------------------
+
+.. _excel_unsupported_filters:
+
+Label Filters, Value Filters and Top 10
+---------------------------------------
+
+**Label Filters**, **Value Filters** and **Top 10** of the field filter menu,
+and the PivotTable option **Include Filtered Items in Totals** (**Design** →
+**Subtotals**), are not supported yet. Excel shows a message that says so, and
+the PivotTable keeps its previous state. Filter by selecting items in the
+list, with the search box of the filter dropdown, or with slicers.
 
 ------------------------------------------------------------
 

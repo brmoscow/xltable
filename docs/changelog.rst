@@ -49,6 +49,13 @@ Version 2.1.8 — 2026-12-14
   in the PivotTable. A row with at least one value stays. Applies to every
   cube, with no setting. See :ref:`cube_empty_cells`.
 
+- **Excel: a clear message for filters that are not supported yet** —
+  **Label Filters**, **Value Filters**, **Top 10** and the PivotTable option
+  **Include Filtered Items in Totals** are not supported yet. Excel shows a
+  message that says so, and the PivotTable keeps its previous state. Filter
+  by selecting items in the list, with the search box of the filter dropdown,
+  or with slicers. See :ref:`excel_unsupported_filters`.
+
 ------------------------------------------------------------
 
 Version 2.1.7 — 2026-12-11

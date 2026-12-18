@@ -498,10 +498,9 @@ the way you want it read:
 - sizes, stages and other business orders — prefix an ordinal: ``1 S``, ``2 M``,
   ``3 L``, ``4 XL``.
 
-Label filters in Excel ("begins with", "greater than" …) compare the same text,
-exactly as they do with Analysis Services, so a code level filtered with
-*greater than 10* keeps ``2`` and ``20`` and drops ``10``: filter codes by
-**selecting items** or by a dedicated range level instead.
+Label Filters in Excel ("begins with", "greater than" …) are not supported yet
+(see :ref:`excel_unsupported_filters`): filter codes by **selecting items** or
+by a dedicated range level.
 
 Hierarchies
 ^^^^^^^^^^^
