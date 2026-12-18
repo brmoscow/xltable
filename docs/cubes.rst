@@ -570,7 +570,9 @@ shared key for every dimension row: with managers Alice and Emma both assigned
 to region North, each manager row shows the whole of North. The totals that do
 not contain the many-to-many level — ``[All]`` and the subtotals of other
 dimensions — count every fact row **once**: the region subtotal and the grand
-total show North one time, not twice. With the level only in a filter the
+total show North one time, not twice. The same holds for an item collapsed in
+the PivotTable with the many-to-many level under it: its row shows the fact
+rows once. With the level only in a filter the
 engine already joins ``(SELECT DISTINCT key FROM dimension WHERE ...)``, so
 nothing is multiplied there.
 
@@ -584,6 +586,8 @@ on the axes:
    ``CASE WHEN managers__n = 1 THEN sales.qty ELSE NULL END as sales_qty__m2m``;
 3. aggregates the twin in the grouping sets without the level:
    ``CASE WHEN grouping(MANAGERS_NAME_GR) = 1 THEN sum(sales_qty__m2m) ELSE sum(sales_qty) END``.
+   When some items of another field are collapsed, the condition also covers
+   their rows: ``grouping(MANAGERS_NAME_GR) = 1 OR MANAGERS_NAME_GR = '[All]'``.
 
 Queries without a many-to-many level on the axes generate the same SQL as
 before. Limits:

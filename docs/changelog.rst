@@ -49,6 +49,17 @@ Version 2.1.8 — 2026-12-14
   in the PivotTable. A row with at least one value stays. Applies to every
   cube, with no setting. See :ref:`cube_empty_cells`.
 
+- **Many-to-many: subtotal of a collapsed item** — with a ``many-to-many``
+  level placed under another field in the PivotTable, the row of a collapsed
+  item counts every fact row once, the same as the grand total: the rows add
+  up to the total whether the items are expanded or collapsed. See
+  :ref:`many-to-many totals <m2m_totals>`.
+
+- **Cubes with the same name in several databases** — a client that works
+  with two databases in one session and sends the same request to cubes with
+  the same name gets the answer of the database it asked, for PivotTable
+  data, slicers and drill-through.
+
 - **Excel: a clear message for filters that are not supported yet** —
   **Label Filters**, **Value Filters**, **Top 10** and the PivotTable option
   **Include Filtered Items in Totals** are not supported yet. Excel shows a
@@ -60,7 +71,7 @@ Version 2.1.8 — 2026-12-14
   with an expression XLTable does not handle gets the message *This request
   is not supported yet* instead of data, and the server log names the
   expression. This covers an item whose name has square brackets when it is
-  selected in the **Filters** area, expanded or drilled through,
+  selected in a filter (one item or several), expanded or drilled through,
   ``CUBEVALUE`` with a field item and **Convert to Formulas**, cube formulas
   with sets or with a member name without a key, calculated members and
   named sets created in Excel, and MDX from other clients with functions
