@@ -725,8 +725,14 @@ PivotTable, not ``0``. A zero returned by the warehouse stays ``0``.
 This holds for every source of ``NULL``: a measure group with no rows for
 the cell, a calculated field that returns ``NULL`` (for example
 ``nullif(sales_sum_qty, 0)``), a previous-period measure without a previous
-period, a total where the filters leave no rows. In Excel the row and the
-column of such a cell stay in the PivotTable — only the cell is empty.
+period, a total where the filters leave no rows.
+
+A row or a column in which **every** measure of the PivotTable is empty is
+not shown. A row with at least one value stays, and only its empty cells
+are blank. To hide rows by a condition, make every measure placed in the
+PivotTable return ``NULL`` for them — for example wrap each one in
+``nullif(..., 0)``. The Excel option **Show items with no data on rows**
+(and **on columns**) does not bring such rows back.
 
 To show ``0`` where there is no data, wrap the measure in
 ``coalesce(..., 0)``. One difference from Analysis Services to keep in mind
@@ -738,7 +744,8 @@ returns ``NULL`` — an empty cell. Where the zero is wanted, write
 A floating-point ``NaN`` from the warehouse (for example ``0 / 0`` in
 ClickHouse) is treated the same way as ``NULL``: the cell is empty.
 
-The web PivotTable, the REST API and MCP return such a value as ``null``.
+The web PivotTable, the REST API and MCP return such a value as ``null``
+and leave out a row in which every measure is ``null``.
 
 Combining measures from different groups (FULL JOIN)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

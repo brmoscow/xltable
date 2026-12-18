@@ -42,6 +42,13 @@ Version 2.1.8 — 2026-12-14
   search in the Excel filter dropdown finds names in Cyrillic and other
   non-Latin scripts whatever the case of the letters.
 
+- **Rows without data are hidden in Excel** — a row or a column of the
+  PivotTable in which every measure is empty (the warehouse returned
+  ``NULL``) is not shown. To hide rows by a condition, return ``NULL`` from
+  the measures — for example ``nullif(measure, 0)`` on each measure placed
+  in the PivotTable. A row with at least one value stays. Applies to every
+  cube, with no setting. See :ref:`cube_empty_cells`.
+
 ------------------------------------------------------------
 
 Version 2.1.7 — 2026-12-11
