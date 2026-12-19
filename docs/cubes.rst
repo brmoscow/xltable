@@ -1388,6 +1388,38 @@ combined: the union of the allowed values, and the union of the excluded
 values. Combining ``in`` and ``not in`` on the same field applies both
 conditions (the allowed list minus the excluded values).
 
+A filter restricts a measure group when the group's source is joined to the
+source of the filter's field — directly or through other sources
+(``Sales`` → ``Stores`` → ``Regions``). A measure group with no such join is
+**not restricted** by the filter: for a role filtered by region, a plan table
+joined only to products shows its totals for all regions. Join the measure
+source to the source of the field, or keep the measure group out of the
+role's ``--olap_measures_visible`` list. The syntax check
+(:ref:`validation_debugging`) reports every such filter and measure group as
+a warning.
+
+A filter names a field that is **not a level of a hierarchy**. To restrict a
+role by a column that is also a level of a hierarchy — the city inside
+``Geography`` — add the same column to the cube once more as a separate field
+and name that field in the filter:
+
+.. code-block:: sql
+
+   --olap_dimensions
+    stores.region as stores_region --hierarchy=`Geography` --translation=`Region`
+   ,stores.city   as stores_city   --hierarchy=`Geography` --translation=`City`
+   ,stores.city   as access_city   --translation=`City (access)` --hide
+
+   --olap_access_filters
+   access_city in (`Almaty`, `Astana`)
+
+The role then sees these two cities in every query, whatever the user selects
+in ``Geography`` — in PivotTables, filter lists and drill-through. The
+:tag:`hide` tag keeps the extra field out of the field list in Excel. A filter
+that names a level of a hierarchy with two or more levels stops the cube from
+loading for that role with an error naming the field; the syntax check
+(:ref:`validation_debugging`) reports the same line.
+
 .. _access_filters_user:
 
 Row-level security from a warehouse table
@@ -1526,8 +1558,8 @@ Several roles, and users that match none
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A role applies to a user when at least one of its ``--olap_user_groups``
-names is among the user's groups. When several roles apply, they are
-**combined additively**:
+names is among the user's groups. When several roles apply, they work as
+**one role with all their lines together**:
 
 - the visible measures, dimensions and calculated fields are the union of
   the roles' lists;
@@ -1535,6 +1567,12 @@ names is among the user's groups. When several roles apply, they are
   ``not in`` filters add up to a larger excluded set;
 - ``in`` and ``not in`` on the same field apply together (the allowed list
   minus the excluded values);
+- filters on **different fields** are combined with AND, exactly as inside
+  one role: a user in a role filtered by region and in a role filtered by
+  product sees only the rows of that region *and* that product;
+- a role **without filters does not lift** the filters of another role: a
+  user in an unfiltered role and in a role filtered by region sees only that
+  region. Give the full view to users who belong to no filtered role;
 - a filter by the connected user (:ref:`access_filters_user`) follows the
   same rules — it is an ordinary filter whose value is the login.
 
@@ -1584,8 +1622,8 @@ narrowed by region *and* channel:
 
 **By department** — a shared dimension carries the org structure and each
 division role filters on its own value, while management matches a role
-with no filters. A user in two division groups sees the union of the two
-divisions' rows.
+with no filters and belongs to no division group. A user in two division
+groups sees the union of the two divisions' rows.
 
 **Everything except salaries** — row filters do not help here; use the
 visibility lists instead. Keep the sensitive measures in their own measure

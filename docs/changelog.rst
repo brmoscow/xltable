@@ -55,6 +55,25 @@ Version 2.1.8 — 2026-12-14
   up to the total whether the items are expanded or collapsed. See
   :ref:`many-to-many totals <m2m_totals>`.
 
+- **Access filters name a field outside hierarchies** — a role filter on a
+  column that is also a level of a hierarchy is written on a separate field
+  with the same column; the filter then applies in every query whatever the
+  user selects in the hierarchy. A filter that names a level of a hierarchy
+  with two or more levels stops the cube from loading for that role with an
+  error naming the field, and the syntax check reports it — move such a
+  filter to a separate field when upgrading. See :ref:`cube_user_roles`.
+
+- **Field names are unique in a cube** — a cube in which two fields have the
+  same name (the same ``--translation``, or an alias equal to another field's
+  name) does not load, with an error naming it, and the syntax check reports
+  the line; each field keeps its own numbers. Give such fields different
+  names when upgrading. See :tag:`translation`.
+
+- **Syntax check: access filter and unrelated measure groups** — the check
+  warns when a role filter names a field that a measure group visible to the
+  role is not joined to, so that the group is shown to the role in full. See
+  :ref:`cube_user_roles`.
+
 - **Cubes with the same name in several databases** — a client that works
   with two databases in one session and sends the same request to cubes with
   the same name gets the answer of the database it asked, for PivotTable

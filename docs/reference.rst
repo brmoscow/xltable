@@ -168,7 +168,9 @@ to share a direct reference to it.
    The operator is case-insensitive; values are quoted string constants taken
    exactly as written (an apostrophe inside a value is doubled: ``'O''Brien'``);
    a line that does not match these forms stops the cube from loading with an
-   error naming the line. Filters on
+   error naming the line. The field is not a level of a hierarchy with two or
+   more levels: for such a column add a separate field with the same
+   expression and name it in the filter (:ref:`cube_user_roles`). Filters on
    different fields are combined with AND; the values of one list are alternatives (OR).
    The filters are enforced on every SQL query the server builds; an explicit
    filter on the same field in a query is intersected with the allowed values,
@@ -507,7 +509,10 @@ to share a direct reference to it.
 .. tag:: translation
 
    Defines the localized name of a measure or dimension attribute displayed in Excel.
-   The value must be unique within the cube.
+   The value must be unique within the cube — across measures, dimension
+   attributes and calculated fields; a field without the tag is named by its
+   alias. A cube in which two fields have the same name does not load: the
+   error names it, and the syntax check reports the line.
 
    Syntax: ``--translation=`Display Name```
 
