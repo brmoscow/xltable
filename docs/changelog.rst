@@ -71,6 +71,12 @@ Version 2.1.8 — 2026-12-14
   error naming the field, and the syntax check reports it — move such a
   filter to a separate field when upgrading. See :ref:`cube_user_roles`.
 
+- **Access filters: collapsing one item in Excel** — for a user whose role
+  has an access filter, collapsing a single item in a PivotTable with
+  several fields in rows or columns collapses that item only: the other
+  items stay expanded, the same as for a user without a role. The access
+  filter limits the data as before.
+
 - **Field names are unique in a cube** — a cube in which two fields have the
   same name (the same ``--translation``, or an alias equal to another field's
   name) does not load, with an error naming it, and the syntax check reports
