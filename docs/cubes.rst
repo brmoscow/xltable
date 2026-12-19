@@ -1762,6 +1762,11 @@ With ``"SQL_FORM": "two_stage"`` in ``settings.json`` (see
    the keys with a small separate query on the dimension table; that query
    goes through the shared SQL cache. Lists longer than
    :confval:`FILTER_KEY_LIST_MAX` are written as a subquery instead.
+   Fact rows whose key has no row in the dimension table, and rows with a
+   ``NULL`` key, belong to the empty member of the field, the same as in
+   the legacy form; when a filter or an access role admits the empty
+   member, the key list is written inverted (``NOT IN`` the keys that do
+   not pass), so such rows keep counting.
 2. **Names.** The dimension tables of the fields placed on the PivotTable
    axes are joined to the aggregated result to add their names, and the
    usual grouping (subtotals, grand total) is computed over the partial
@@ -1815,7 +1820,12 @@ group that cannot be split (a dimension joined through another dimension,
 a join without an equality on keys, a dimension attribute placed on an
 axis whose expression refers to two tables), that measure group is
 generated in the legacy form for that query — automatically, nothing to
-configure. The reason is written to the log when ``WRITE_LOG`` is on.
+configure. The same automatic fallback applies in ``key_list`` mode to a
+filtered dimension table where one key maps to several rows (the legacy
+form multiplies fact rows through such a join, a key list cannot), and to
+a filter that admits the empty member when the key list cannot be built
+(a composite join key, more than :confval:`FILTER_KEY_LIST_MAX` keys).
+The reason is written to the log when ``WRITE_LOG`` is on.
 
 Slicer queries that check which tiles have data (member list plus a
 measure) follow the same rules and use the two-stage form. Lists of filter

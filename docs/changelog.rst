@@ -49,6 +49,14 @@ Version 2.1.8 — 2026-12-14
   in the PivotTable. A row with at least one value stays. Applies to every
   cube, with no setting. See :ref:`cube_empty_cells`.
 
+- **Two-stage SQL form: the empty member follows the filters** — with
+  :confval:`FILTER_MODE` ``key_list``, fact rows whose key is missing from
+  the dimension table (or is ``NULL``) belong to the empty member and are
+  counted whenever a filter or an access role admits it — for example a
+  role written as ``not in (…)``; a filtered dimension table where one key
+  maps to several rows is served in the legacy form. Both SQL forms return
+  the same numbers on such data. See :ref:`sql_form_two_stage`.
+
 - **Many-to-many: subtotal of a collapsed item** — with a ``many-to-many``
   level placed under another field in the PivotTable, the row of a collapsed
   item counts every fact row once, the same as the grand total: the rows add

@@ -745,7 +745,13 @@ Parameter reference
    small separate query and writes them into the fact query as constants:
    ``sales.store_id IN (12, 17, …)``. The fact query has no joins, so a
    ClickHouse projection or a StarRocks materialized view built over the
-   fact table alone can answer it.
+   fact table alone can answer it. Fact rows whose key has no row in the
+   dimension table, and rows with a ``NULL`` key, belong to the empty
+   member, exactly as in the ``legacy`` form: when a filter or an access
+   role admits the empty member, the list is written inverted —
+   ``NOT IN`` the keys that do not pass — so such rows keep counting. A
+   dimension table where one key maps to several rows is detected with the
+   same small query and served in the ``legacy`` form.
 
    ``join_name`` — the dimension tables used in filters and on the
    PivotTable axes are joined to the fact table inside stage 1 exactly as
