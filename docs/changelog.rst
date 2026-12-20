@@ -77,6 +77,12 @@ Version 2.1.8 — 2026-12-14
   items stay expanded, the same as for a user without a role. The access
   filter limits the data as before.
 
+- **Item names with round brackets or with ON 0 / ON 1** — an item whose
+  name has round brackets, paired or not — ``1) Food``, ``Shop (old``,
+  ``Sale :)`` — or the words ``ON 0`` / ``ON 1`` — ``Line ON 1``,
+  ``ADD-ON 1`` — is selected in filters, expanded, collapsed and drilled
+  through like any other item, in rows, columns and the filter area.
+
 - **Field names are unique in a cube** — a cube in which two fields have the
   same name (the same ``--translation``, or an alias equal to another field's
   name) does not load, with an error naming it, and the syntax check reports
