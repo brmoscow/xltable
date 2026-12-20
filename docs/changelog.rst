@@ -83,6 +83,12 @@ Version 2.1.8 — 2026-12-14
   ``ADD-ON 1`` — is selected in filters, expanded, collapsed and drilled
   through like any other item, in rows, columns and the filter area.
 
+- **Σ Values between fields in Excel** — with two or more measures, the
+  **Σ Values** field can stand in any place among the fields in **Rows** or
+  **Columns**: first, last or between two fields — for example ``Region``,
+  **Σ Values**, ``Store``, where each region shows its measures and each
+  measure its stores. See :ref:`excel_values_field`.
+
 - **Field names are unique in a cube** — a cube in which two fields have the
   same name (the same ``--translation``, or an alias equal to another field's
   name) does not load, with an error naming it, and the syntax check reports

@@ -376,6 +376,33 @@ deep in one click — for example, a year straight down to days.
 
 ------------------------------------------------------------
 
+.. _excel_values_field:
+
+Placing the Σ Values field
+--------------------------
+
+With two or more measures in **Values**, Excel adds the **Σ Values** field to
+the field list; it sets where the measure names appear. The field can stand
+in **Columns** or in **Rows**, in any place among the other fields of that
+area — first, last or between two fields. With ``Region``, **Σ Values** and
+``Store`` in **Rows**, each region shows its measures, and each measure its
+stores:
+
+.. code-block:: text
+
+   East
+     Sales Quantity
+       East Mall         18 785
+       East Plaza        19 079
+     Sales Amount
+       East Mall        280 753.50
+       East Plaza       290 232.00
+
+Subtotals, a field on the other axis, expanding an item of a hierarchy, and
+expanding and collapsing the fields below **Σ Values** work as usual.
+
+------------------------------------------------------------
+
 .. _excel_show_values_as:
 
 Show Values As (additional calculations)
