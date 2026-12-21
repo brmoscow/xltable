@@ -77,6 +77,15 @@ Version 2.1.8 — 2026-12-14
   items stay expanded, the same as for a user without a role. The access
   filter limits the data as before.
 
+- **Three or more fields: expanding and collapsing on several levels** —
+  with three or more separate fields in rows or columns — ``Region``,
+  ``Store``, ``Model`` — items are expanded and collapsed on several levels
+  at once in any combination: one region collapsed while every store is
+  expanded, a single region expanded together with all its stores, one store
+  collapsed inside the only expanded region. A nested field is shown only
+  under items that are shown themselves, and the row of a collapsed item
+  shows its total. See :ref:`excel_expand_collapse`.
+
 - **Item names with round brackets or with ON 0 / ON 1** — an item whose
   name has round brackets, paired or not — ``1) Food``, ``Shop (old``,
   ``Sale :)`` — or the words ``ON 0`` / ``ON 1`` — ``Line ON 1``,

@@ -354,6 +354,8 @@ appears in these cases:
 
 ------------------------------------------------------------
 
+.. _excel_expand_collapse:
+
 Expanding and collapsing fields
 -------------------------------
 
@@ -369,6 +371,15 @@ collapsed field back (only that item shows the nested field), and collapsing
 single items of an expanded field. A collapsed field costs nothing on the
 database side — its table is not scanned or joined at all until the field is
 expanded again.
+
+With three or more nested fields — for example ``Region``, ``Store`` and
+``Model`` — items can be expanded and collapsed on several levels at once, in
+any combination: collapse one region while every store is expanded, expand a
+single region together with all its stores, collapse one store inside the
+only expanded region. A nested field is shown only under items that are
+shown themselves: collapsing the region ``North`` hides its stores together
+with the models of a store expanded inside it, and the row of ``North`` shows
+the total of the region.
 
 The **Expand/Collapse** → **Expand To "<level name>"** command is supported as
 well: a single item of a multi-level hierarchy can be expanded several levels
