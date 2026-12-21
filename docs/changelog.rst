@@ -49,6 +49,15 @@ Version 2.1.8 — 2026-12-14
   in the PivotTable. A row with at least one value stays. Applies to every
   cube, with no setting. See :ref:`cube_empty_cells`.
 
+- **Web pivot and MCP: the size cap counts the raw result** — the
+  :confval:`MAX_CELLS` cap for the web pivot (``POST /api/pivot``) and the
+  MCP ``pivot_cube`` tool is measured on the raw warehouse result — unique
+  row combinations × column combinations × measures, before rows with empty
+  measures and switched-off subtotals are dropped — the same way the Excel
+  path measures it. A result at or above the cap is always refused with the
+  "narrow a filter or remove a level" message (HTTP 413) and is never shown
+  partially.
+
 - **Two-stage SQL form: the empty member follows the filters** — with
   :confval:`FILTER_MODE` ``key_list``, fact rows whose key is missing from
   the dimension table (or is ``NULL``) belong to the empty member and are

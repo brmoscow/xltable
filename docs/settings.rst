@@ -417,12 +417,13 @@ Parameter reference
 
 .. confval:: MAX_CELLS
 
-   Limits the size of the pivoted result returned to Excel, measured in
-   cells: unique row combinations × column combinations × measures.
-   Queries exceeding the limit are rejected with a message suggesting
-   filters, the same way SSAS cancels oversized results
-   (``RowsetSerializationLimit``). The legacy ``MAX_ROWS`` key is still
-   accepted and used as ``MAX_CELLS``.
+   Limits the size of the pivoted result, measured in cells: unique row
+   combinations × column combinations × measures, counted on the raw
+   warehouse result. Applies to Excel PivotTables, the web pivot
+   (``POST /api/pivot``) and the MCP ``pivot_cube`` tool. Queries exceeding
+   the limit are rejected with a message suggesting filters, the same way
+   SSAS cancels oversized results (``RowsetSerializationLimit``). The legacy
+   ``MAX_ROWS`` key is still accepted and used as ``MAX_CELLS``.
 
    Example:
 
