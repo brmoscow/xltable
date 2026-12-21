@@ -104,6 +104,15 @@ Version 2.1.8 — 2026-12-14
   the line; each field keeps its own numbers. Give such fields different
   names when upgrading. See :tag:`translation`.
 
+- **A dimension source ends with its FROM line** — in a dimension source
+  without ``LEFT JOIN``, a comment at the end of the ``FROM`` line or on the
+  lines after it does not affect the link to the measure groups: the
+  dimension slices the measures, and access filters on its fields apply to
+  them. Any other text after the ``FROM`` line, such as a ``WHERE``
+  condition, stops the cube from loading with an error naming the source,
+  and the syntax check reports the line — move the condition to a CTE when
+  upgrading. See :ref:`dimension source <cube_dimension_from>`.
+
 - **Syntax check: access filter and unrelated measure groups** — the check
   warns when a role filter names a field that a measure group visible to the
   role is not joined to, so that the group is shown to the role in full. See

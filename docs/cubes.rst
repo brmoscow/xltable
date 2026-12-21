@@ -549,6 +549,41 @@ alias used in the measure group's ``LEFT JOIN`` (for example ``LEFT JOIN db.Stor
 must match the alias of the dimension's own source (``--olap_source Stores ... FROM db.Stores stores``).
 XLTable connects the two on that identical alias, so keep aliases consistent across the cube.
 
+.. _cube_dimension_from:
+
+A dimension source without ``LEFT JOIN`` ends with its ``FROM`` line. The table
+and alias on that line are what the joins of the measure groups are matched
+against. A comment at the end of the line, or on the lines after it, is
+ignored. Any other text after the ``FROM`` line — a ``WHERE`` condition, for
+example — stops the cube from loading with an error that names the source,
+and the syntax check (:ref:`validation_debugging`) reports the line.
+
+To restrict the rows of a dimension table, define a :ref:`CTE <cte>` with the
+condition and name it in the dimension's ``FROM`` and in the ``LEFT JOIN`` of
+every measure group:
+
+.. code-block:: sql
+
+   WITH active_models AS (
+       SELECT * FROM db.Models WHERE status = `active`
+   )
+
+   --olap_source Sales
+   SELECT
+   --olap_measures
+    sum(sales.qty) as sales_sum_qty --translation=`Sales Quantity`
+   FROM db.Sales sales
+   LEFT JOIN active_models models ON sales.model_id = models.id
+
+   --olap_source Models
+   SELECT
+   --olap_dimensions
+    models.name as models_name --translation=`Model`
+   FROM active_models models
+
+The filter lists and the measures then use the same set of rows; sales of the
+models left out of the CTE are shown under the empty item.
+
 Measure groups support both direct and indirect dimension relationships. Each link must be defined on a new line.
 Indirect connections occur when a dimension links to a measure group via an intermediary dimension.
 
