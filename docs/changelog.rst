@@ -63,6 +63,16 @@ Version 2.1.8 — 2026-12-14
   up to the total whether the items are expanded or collapsed. See
   :ref:`many-to-many totals <m2m_totals>`.
 
+- **Many-to-many: facts with no row in the dimension table** — with a
+  ``many-to-many`` level on rows or columns, fact rows whose key has no row
+  in the dimension table are shown under the empty item, the same as for an
+  ordinary field, and are counted in the subtotals and the grand total: the
+  grand total is the same with and without the level in the PivotTable.
+  Cubes in which every fact row has a row in the dimension table show the
+  same numbers as before. A filter on a many-to-many level keeps the fact
+  rows linked to the selected items. See
+  :ref:`many-to-many totals <m2m_totals>`.
+
 - **Access filters name a field outside hierarchies** — a role filter on a
   column that is also a level of a hierarchy is written on a separate field
   with the same column; the filter then applies in every query whatever the

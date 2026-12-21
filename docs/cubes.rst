@@ -611,14 +611,35 @@ rows once. With the level only in a filter the
 engine already joins ``(SELECT DISTINCT key FROM dimension WHERE ...)``, so
 nothing is multiplied there.
 
+**Facts with no row in the dimension table.** A fact row whose key has no row
+in the many-to-many dimension table — sales of a region with no manager, or
+of a store with no region when managers are linked to regions — is shown
+under the empty item of the level, the same as for an ordinary field, and is
+counted in the subtotals and the grand total. The grand total is therefore
+the same with and without the many-to-many level in the PivotTable. Example:
+total sales are 150 077, of which 148 belong to regions with no manager;
+with ``Manager`` on rows the empty item includes these 148 and the grand
+total stays 150 077.
+
+A **filter** on a many-to-many level keeps only the fact rows linked to the
+selected items: the engine joins the filtered dimension rows with ``JOIN``.
+When the empty item is among the selected ones, it stands for the dimension
+rows with an empty name; fact rows with no row in the dimension table are
+not included. To filter by them, give such keys a row in the dimension
+table — for example a manager named ``No manager`` for every region without
+one.
+
 What the engine does inside, for a measure group whose many-to-many level is
 on the axes:
 
 1. numbers the copies of each key in the dimension subquery —
    ``row_number() over (partition by region order by region) as managers__n``
-   around the ``SELECT DISTINCT`` it already builds;
+   around the ``SELECT DISTINCT`` it already builds — and joins it with
+   ``LEFT JOIN`` (``JOIN`` when the level is also filtered);
 2. adds a twin of every measure column to the row-level ``SELECT``:
-   ``CASE WHEN managers__n = 1 THEN sales.qty ELSE NULL END as sales_qty__m2m``;
+   ``CASE WHEN COALESCE(managers__n, 1) = 1 THEN sales.qty ELSE NULL END as sales_qty__m2m``
+   (a fact row with no row in the dimension table has no copy number and
+   counts as the first copy);
 3. aggregates the twin in the grouping sets without the level:
    ``CASE WHEN grouping(MANAGERS_NAME_GR) = 1 THEN sum(sales_qty__m2m) ELSE sum(sales_qty) END``.
    When some items of another field are collapsed, the condition also covers
