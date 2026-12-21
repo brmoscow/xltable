@@ -73,6 +73,11 @@ Version 2.1.8 — 2026-12-14
   rows linked to the selected items. See
   :ref:`many-to-many totals <m2m_totals>`.
 
+- **ClickHouse: slicers when the selection has no data** — when the items
+  selected in the other slicers and in the PivotTable filters have no data
+  at all, a slicer lists all its items and marks them as items with no
+  data, the same as on the other warehouses. See :ref:`excel_slicers`.
+
 - **Access filters name a field outside hierarchies** — a role filter on a
   column that is also a level of a hierarchy is written on a separate field
   with the same column; the filter then applies in every query whatever the
