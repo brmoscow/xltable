@@ -57,6 +57,11 @@ Version 2.1.9 — 2026-12-22
   collapsed and drilled through like any other item, in rows, columns and
   the filter area.
 
+- **Excel: any characters in the filter search box** — the search box of the
+  filter dropdown finds items by text with an apostrophe, a double quote or
+  a square bracket — ``O'Brien``, ``32"``, ``[1L]`` — the same as by any
+  other text.
+
 ------------------------------------------------------------
 
 Version 2.1.8 — 2026-12-14
