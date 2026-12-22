@@ -329,12 +329,6 @@ with the message *This request is not supported yet* instead of data, and
 writes the expression it did not recognise to the server log. The message
 appears in these cases:
 
-- **An item name with square brackets** — ``Milk [1L]`` — when such an item
-  is selected in a filter (one item or several), expanded, or drilled through.
-  Names with round brackets, paired or not, such as ``Milk (1L)`` or
-  ``1) Food``, work. Replace the square brackets in the SQL expression of the
-  dimension, for example
-  ``replace(replace(products.name, '[', '('), ']', ')')``.
 - **Cube formulas with sets** — ``CUBESET``, ``CUBESETCOUNT`` and
   ``CUBERANKEDMEMBER`` — and cube formulas that name a member without its key:
   ``[dimension].[Model].[Product Gamma]`` instead of

@@ -6,6 +6,59 @@ Stay up to date with the latest releases by following us on
 
 ------------------------------------------------------------
 
+Version 2.1.9 — 2026-12-22
+--------------------------
+
+- **Three or more fields: expanding and collapsing on several levels** —
+  with three or more separate fields in rows or columns — ``Region``,
+  ``Store``, ``Model`` — items are expanded and collapsed on several levels
+  at once in any combination: one region collapsed while every store is
+  expanded, a single region expanded together with all its stores, one store
+  collapsed inside the only expanded region. A nested field is shown only
+  under items that are shown themselves, and the row of a collapsed item
+  shows its total. See :ref:`excel_expand_collapse`.
+
+- **Many-to-many: facts with no row in the dimension table** — with a
+  ``many-to-many`` level on rows or columns, fact rows whose key has no row
+  in the dimension table are shown under the empty item, the same as for an
+  ordinary field, and are counted in the subtotals and the grand total: the
+  grand total is the same with and without the level in the PivotTable.
+  Cubes in which every fact row has a row in the dimension table show the
+  same numbers as before. A filter on a many-to-many level keeps the fact
+  rows linked to the selected items. See
+  :ref:`many-to-many totals <m2m_totals>`.
+
+- **A dimension source ends with its FROM line** — in a dimension source
+  without ``LEFT JOIN``, a comment at the end of the ``FROM`` line or on the
+  lines after it does not affect the link to the measure groups: the
+  dimension slices the measures, and access filters on its fields apply to
+  them. Any other text after the ``FROM`` line, such as a ``WHERE``
+  condition, stops the cube from loading with an error naming the source,
+  and the syntax check reports the line — move the condition to a CTE when
+  upgrading. See :ref:`dimension source <cube_dimension_from>`.
+
+- **ClickHouse: slicers when the selection has no data** — when the items
+  selected in the other slicers and in the PivotTable filters have no data
+  at all, a slicer lists all its items and marks them as items with no
+  data, the same as on the other warehouses. See :ref:`excel_slicers`.
+
+- **Web pivot and MCP: the size cap counts the raw result** — the
+  :confval:`MAX_CELLS` cap for the web pivot (``POST /api/pivot``) and the
+  MCP ``pivot_cube`` tool is measured on the raw warehouse result — unique
+  row combinations × column combinations × measures, before rows with empty
+  measures and switched-off subtotals are dropped — the same way the Excel
+  path measures it. A result at or above the cap is always refused with the
+  "narrow a filter or remove a level" message (HTTP 413) and is never shown
+  partially.
+
+- **Excel: item names with square brackets** — an item whose name has
+  square brackets, paired or not — ``Milk [1L]``, ``[East``, ``Beta] old`` —
+  is selected in filters and slicers (one item or several), expanded,
+  collapsed and drilled through like any other item, in rows, columns and
+  the filter area.
+
+------------------------------------------------------------
+
 Version 2.1.8 — 2026-12-14
 --------------------------
 
@@ -49,15 +102,6 @@ Version 2.1.8 — 2026-12-14
   in the PivotTable. A row with at least one value stays. Applies to every
   cube, with no setting. See :ref:`cube_empty_cells`.
 
-- **Web pivot and MCP: the size cap counts the raw result** — the
-  :confval:`MAX_CELLS` cap for the web pivot (``POST /api/pivot``) and the
-  MCP ``pivot_cube`` tool is measured on the raw warehouse result — unique
-  row combinations × column combinations × measures, before rows with empty
-  measures and switched-off subtotals are dropped — the same way the Excel
-  path measures it. A result at or above the cap is always refused with the
-  "narrow a filter or remove a level" message (HTTP 413) and is never shown
-  partially.
-
 - **Two-stage SQL form: the empty member follows the filters** — with
   :confval:`FILTER_MODE` ``key_list``, fact rows whose key is missing from
   the dimension table (or is ``NULL``) belong to the empty member and are
@@ -72,21 +116,6 @@ Version 2.1.8 — 2026-12-14
   up to the total whether the items are expanded or collapsed. See
   :ref:`many-to-many totals <m2m_totals>`.
 
-- **Many-to-many: facts with no row in the dimension table** — with a
-  ``many-to-many`` level on rows or columns, fact rows whose key has no row
-  in the dimension table are shown under the empty item, the same as for an
-  ordinary field, and are counted in the subtotals and the grand total: the
-  grand total is the same with and without the level in the PivotTable.
-  Cubes in which every fact row has a row in the dimension table show the
-  same numbers as before. A filter on a many-to-many level keeps the fact
-  rows linked to the selected items. See
-  :ref:`many-to-many totals <m2m_totals>`.
-
-- **ClickHouse: slicers when the selection has no data** — when the items
-  selected in the other slicers and in the PivotTable filters have no data
-  at all, a slicer lists all its items and marks them as items with no
-  data, the same as on the other warehouses. See :ref:`excel_slicers`.
-
 - **Access filters name a field outside hierarchies** — a role filter on a
   column that is also a level of a hierarchy is written on a separate field
   with the same column; the filter then applies in every query whatever the
@@ -100,15 +129,6 @@ Version 2.1.8 — 2026-12-14
   several fields in rows or columns collapses that item only: the other
   items stay expanded, the same as for a user without a role. The access
   filter limits the data as before.
-
-- **Three or more fields: expanding and collapsing on several levels** —
-  with three or more separate fields in rows or columns — ``Region``,
-  ``Store``, ``Model`` — items are expanded and collapsed on several levels
-  at once in any combination: one region collapsed while every store is
-  expanded, a single region expanded together with all its stores, one store
-  collapsed inside the only expanded region. A nested field is shown only
-  under items that are shown themselves, and the row of a collapsed item
-  shows its total. See :ref:`excel_expand_collapse`.
 
 - **Item names with round brackets or with ON 0 / ON 1** — an item whose
   name has round brackets, paired or not — ``1) Food``, ``Shop (old``,
@@ -127,15 +147,6 @@ Version 2.1.8 — 2026-12-14
   name) does not load, with an error naming it, and the syntax check reports
   the line; each field keeps its own numbers. Give such fields different
   names when upgrading. See :tag:`translation`.
-
-- **A dimension source ends with its FROM line** — in a dimension source
-  without ``LEFT JOIN``, a comment at the end of the ``FROM`` line or on the
-  lines after it does not affect the link to the measure groups: the
-  dimension slices the measures, and access filters on its fields apply to
-  them. Any other text after the ``FROM`` line, such as a ``WHERE``
-  condition, stops the cube from loading with an error naming the source,
-  and the syntax check reports the line — move the condition to a CTE when
-  upgrading. See :ref:`dimension source <cube_dimension_from>`.
 
 - **Syntax check: access filter and unrelated measure groups** — the check
   warns when a role filter names a field that a measure group visible to the
