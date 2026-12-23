@@ -69,6 +69,12 @@ Version 2.1.9 — 2026-12-22
   (``select ... on columns ... from``). See
   :ref:`excel_unsupported_expressions`.
 
+- **MDX from other clients: DrilldownLevel on a single item** — a request
+  that applies ``DrilldownLevel`` to an item named by its key gets the
+  message *This request is not supported yet*. Expanding a single item in an
+  Excel PivotTable works as before. See
+  :ref:`excel_unsupported_expressions`.
+
 ------------------------------------------------------------
 
 Version 2.1.8 — 2026-12-14

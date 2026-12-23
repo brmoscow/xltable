@@ -343,7 +343,10 @@ appears in these cases:
   (**PivotTable Analyze** → **OLAP Tools**). Define calculated fields in the
   cube instead, see :ref:`calculated_fields`.
 - **MDX written by hand or sent by another client** with functions such as
-  ``Except``, ``Order``, ``Descendants`` or a range of members ``{a:b}``.
+  ``Except``, ``Order``, ``Descendants`` or a range of members ``{a:b}``, or
+  with ``DrilldownLevel`` applied to an item named by its key —
+  ``DrilldownLevel({[dimension].[Dates].[Year].&[2024]})``. Excel expands a
+  single item with ``DrilldownMember``, which is supported.
   Spaces between the parts of a request and the case of keywords
   (``select``, ``on columns``, ``from``) do not matter.
 
