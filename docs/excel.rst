@@ -343,8 +343,9 @@ appears in these cases:
   (**PivotTable Analyze** → **OLAP Tools**). Define calculated fields in the
   cube instead, see :ref:`calculated_fields`.
 - **MDX written by hand or sent by another client** with functions such as
-  ``Except``, ``Order``, ``Descendants``, a range of members ``{a:b}``, or
-  keywords in lower case.
+  ``Except``, ``Order``, ``Descendants`` or a range of members ``{a:b}``.
+  Spaces between the parts of a request and the case of keywords
+  (``select``, ``on columns``, ``from``) do not matter.
 
 ------------------------------------------------------------
 

@@ -62,6 +62,13 @@ Version 2.1.9 — 2026-12-22
   a square bracket — ``O'Brien``, ``32"``, ``[1L]`` — the same as by any
   other text.
 
+- **MDX from other clients: spaces and keyword case** — a request written
+  by hand or sent by another client gives the same result with or without
+  spaces between its parts — ``[dimension] . [Region] . &[North]``,
+  ``DrilldownLevel (...)`` — and with keywords in upper or lower case
+  (``select ... on columns ... from``). See
+  :ref:`excel_unsupported_expressions`.
+
 ------------------------------------------------------------
 
 Version 2.1.8 — 2026-12-14
