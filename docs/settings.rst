@@ -443,6 +443,11 @@ Parameter reference
    log. The 10,000-item limit of the filter dropdown list is separate and
    not affected by this setting.
 
+   The same cap applies to **Value Filters** and **Top 10** of a PivotTable
+   (see :ref:`excel_pivot_filters`): when more items pass a Value Filter, or
+   a field under Top 10 has more items with data, Excel shows a message
+   instead of data.
+
    Example:
 
    .. code-block:: json

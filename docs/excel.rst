@@ -305,15 +305,70 @@ selected item and then applies the resulting filter to the field.
 ------------------------------------------------------------
 
 .. _excel_unsupported_filters:
+.. _excel_pivot_filters:
 
 Label Filters, Value Filters and Top 10
 ---------------------------------------
 
-**Label Filters**, **Value Filters** and **Top 10** of the field filter menu,
-and the PivotTable option **Include Filtered Items in Totals** (**Design** →
-**Subtotals**), are not supported yet. Excel shows a message that says so, and
-the PivotTable keeps its previous state. Filter by selecting items in the
-list, with the search box of the filter dropdown, or with slicers.
+**Label Filters**, **Value Filters** and **Top 10** of the field filter menu
+work on any field of a PivotTable — in rows or in columns, on a separate
+field or on a level of a hierarchy — and together with items selected in the
+list, the filter area and slicers.
+
+- **Label Filters** — every item of the dialog: *equals*, *begins with*,
+  *ends with*, *contains*, *greater than*, *between* and their negations.
+  The caption is compared as text, and letter case does not matter:
+  ``east`` finds ``East Mall``.
+- **Value Filters** — *equals*, *does not equal*, *greater than*,
+  *less than*, *between*, *not between* on any measure of the cube, including
+  a calculated measure and a measure that is not in the **Values** area.
+- **Top 10** — the first or the last items by count, by percent or by sum of
+  a measure.
+
+Subtotals and the grand total are computed over the items that remain after
+the filter.
+
+**A filter on a field below another field.** With ``Region`` and ``Model`` in
+rows, a Value Filter on ``Model`` — *Sales Quantity greater than 4,800* —
+tests every pair of a region and a model: a model stays under the regions
+where it sold more than 4,800 and disappears under the others. **Top 10**
+selects inside each item of the fields above: *Top 2* on ``Model`` keeps the
+two best models of every region, and they may differ from region to region.
+On a level of a hierarchy the selection goes inside each parent: *Top 1* on
+``Quarter`` keeps the best quarter of every year. With three fields the
+filter on the third one works on the combinations of all three.
+
+**Several filters.** Filters apply in the order they were created, and each
+next filter sees the result of the previous ones: with *Top 3* on ``Model``
+created first and *greater than 15,000* on ``Region`` created second, the
+region total is compared after only three models are left in it.
+
+What is not supported — Excel shows a message, and the PivotTable keeps its
+previous state:
+
+- the PivotTable option **Include Filtered Items in Totals** (**Design** →
+  **Subtotals**) — turn it off;
+- **Date Filters**;
+- a Value Filter or Top 10 on the second or a deeper field of rows or
+  columns when that field, or a field above it, is a
+  :ref:`many-to-many <m2m_totals>` level — move the filtered field to the
+  first position or select the items in the list;
+- a Value Filter or Top 10 on the second or a deeper field when the
+  PivotTable has a measure that is not related to one of these fields —
+  stock without dates next to ``Store`` and ``Year`` — remove the measure or
+  select the items in the list.
+
+Good to know:
+
+- Items with no value of the filter measure are left out. Analysis Services
+  counts an empty value as zero, so a condition that zero satisfies — *less
+  than 100*, *does not equal 5* — keeps such items there and does not keep
+  them in XLTable.
+- A Value Filter that more than :confval:`MAX_FILTER_MEMBERS` items pass, and
+  a Top 10 on a field with more than :confval:`MAX_FILTER_MEMBERS` items that
+  have data (for a field below other fields — combinations of items), get a
+  message instead of data. Narrow the PivotTable with other filters first or
+  raise the setting.
 
 ------------------------------------------------------------
 

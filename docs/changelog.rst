@@ -9,6 +9,24 @@ Stay up to date with the latest releases by following us on
 Version 2.1.9 — 2026-12-22
 --------------------------
 
+- **Excel: Label Filters, Value Filters and Top 10** — the three filters of
+  the field filter menu work in a PivotTable. **Label Filters**: every item
+  of the dialog — equals, begins with, ends with, contains, greater than,
+  between and their negations. **Value Filters**: equals, greater than, less
+  than, between and their negations on any measure of the cube, including a
+  measure that is not in the Values area. **Top 10**: the first or the last
+  items by count, percent or sum. The filters work on a field in rows or in
+  columns and on a level of a hierarchy, together with selected items, the
+  filter area and slicers; subtotals and the grand total are computed over
+  the items that remain. See :ref:`excel_pivot_filters`.
+
+- **Excel: Value Filters and Top 10 on a nested field** — on the second or a
+  deeper field of rows or columns the filter works on combinations of items:
+  with ``Region`` and ``Model`` in rows, *greater than 4,800* on ``Model``
+  tests every pair of a region and a model, and *Top 2* keeps the two best
+  models of every region. Several filters apply in the order they were
+  created. See :ref:`excel_pivot_filters`.
+
 - **Three or more fields: expanding and collapsing on several levels** —
   with three or more separate fields in rows or columns — ``Region``,
   ``Store``, ``Model`` — items are expanded and collapsed on several levels

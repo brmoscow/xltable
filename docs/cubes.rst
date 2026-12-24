@@ -498,9 +498,9 @@ the way you want it read:
 - sizes, stages and other business orders — prefix an ordinal: ``1 S``, ``2 M``,
   ``3 L``, ``4 XL``.
 
-Label Filters in Excel ("begins with", "greater than" …) are not supported yet
-(see :ref:`excel_unsupported_filters`): filter codes by **selecting items** or
-by a dedicated range level.
+Label Filters in Excel ("greater than", "between" …) compare captions as text,
+not as numbers (see :ref:`excel_pivot_filters`): fixed-width codes padded with
+leading zeros filter by range correctly.
 
 Hierarchies
 ^^^^^^^^^^^

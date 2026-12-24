@@ -259,7 +259,9 @@ teammates rather than parallel worlds:
   my Pivot Table?”*, *“Make a dashboard from my pivot”* (see
   :ref:`dashboards`). If no pivot has been queried yet, the tool says so
   explicitly instead of failing. With several workbooks open, the most
-  recent pivot wins; closing a workbook does not lose the context.
+  recent pivot wins; closing a workbook does not lose the context. A
+  PivotTable with Label Filters, Value Filters or Top 10 is not kept as the
+  context: the tool returns the last layout without such filters.
 
   The context belongs to the user: in the server edition each user gets only
   their own last pivot, and if the cube (or some of its fields) has since
