@@ -66,6 +66,11 @@ Version 2.1.9 — 2026-12-25
   which every fact row has a row in the dimension table show the same numbers
   as before. See :ref:`many-to-many totals <m2m_totals>`.
 
+- **Totals of collapsed items with three or more fields** — in earlier
+  versions, with three or more separate fields in rows or columns expanded on
+  several levels, the total of a collapsed item could be too high. Refresh
+  such PivotTables after the update. See :ref:`excel_expand_collapse`.
+
 .. rubric:: Fixes and improvements
 
 - Excel: item names and the filter search box accept any characters,
@@ -127,8 +132,14 @@ Version 2.1.8 — 2026-12-14
 
 - **Field names are unique in a cube** — a cube in which two fields have the
   same name (the same ``--translation``, or an alias equal to another field's
-  name) does not load, with an error naming it. Give such fields different
-  names. See :tag:`translation`.
+  name) does not load, with an error naming it. In earlier versions one of
+  two measures with the same name could show the numbers of the other. Give
+  such fields different names. See :tag:`translation`.
+
+- **Value Filters and Top 10 in PivotTables with one measure** — in earlier
+  versions, starting with 2.1.3, these filters could double the values. In
+  this version they get a message that they are not supported yet; they work
+  from 2.1.9. See :ref:`excel_pivot_filters`.
 
 - **Rows without data are hidden in Excel** — a row or a column of the
   PivotTable in which every measure is empty (the warehouse returned

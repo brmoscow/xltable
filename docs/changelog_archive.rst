@@ -38,11 +38,10 @@ Version 2.1.4 — 2026-10-18
   :tag:`date`.
 
 - **Many-to-many totals** — with a ``many-to-many`` level on rows or columns
-  the grand total ``[All]`` and the subtotals of other dimensions summed the
-  copies of the fact rows the join produces (two managers per region doubled
-  the region subtotal). The engine now numbers the copies and counts every
-  fact row once in the grouping sets without that level; the rows of the
-  level itself and queries with the level only in a filter are unchanged.
+  each fact row is now counted once in the grand total ``[All]`` and in the
+  subtotals of other dimensions, so these totals can become smaller than
+  before — for example when a region has two managers. The rows of the level
+  itself and queries with the level only in a filter are unchanged.
   The Jinja workaround (``row_number()`` over the ``SELECT DISTINCT``
   subquery, a ``_ded`` twin of the measure) is no longer needed — the syntax
   checker points it out (``CHK_M2M_JINJA_HINT``). See
