@@ -60,6 +60,16 @@
                 "version-2-0-11-2026-04-01",
                 "version-2-0-10-2026-03-19"
             ]
+        },
+        "install": {
+            "authentication": [
+                "authentication",
+                "local-authorization",
+                "active-directory-integration",
+                "single-sign-on-on-linux-an-authenticating-front",
+                "linux-sso",
+                "when-sign-in-fails"
+            ]
         }
     };
 

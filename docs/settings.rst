@@ -881,7 +881,7 @@ Parameter reference
 .. confval:: CREDENTIAL_ACTIVE_DIRECTORY
 
    Defines connection parameters for Active Directory authentication.
-   See :doc:`install` for details on AD setup.
+   See :doc:`authentication` for details on AD setup.
 
    Example:
 

@@ -117,7 +117,8 @@ Building cubes and running the server
       :link-type: doc
 
       The server edition for a team: Linux and Windows Server,
-      licensing, authentication and Active Directory.
+      licensing, :doc:`authentication and Active Directory
+      <authentication>`.
 
    .. grid-item-card:: :octicon:`gear;1em` Configuration
       :link: settings
@@ -266,6 +267,7 @@ documentation as a single file — see :doc:`ai`.
    :hidden:
 
    install
+   authentication
    databases
    Warehouse connection page <connection>
    cache
