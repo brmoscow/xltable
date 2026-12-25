@@ -9,6 +9,19 @@ Stay up to date with the latest releases by following us on
 Version 2.1.9 — 2026-12-22
 --------------------------
 
+- **StarRocks: materialized views with ids instead of names** — the new
+  :tag:`key` tag on a dimension attribute names the column that holds its
+  id. In the two-stage SQL form a dimension whose fields in the PivotTable
+  all carry the tag is grouped and filtered by these ids, and the names are
+  added after aggregation. A materialized view built as "fact joined with
+  dimensions" then needs only the ids — it is smaller and faster to build —
+  and StarRocks picks it for the query by itself; with foreign keys declared
+  on the fact table the view serves PivotTables that touch any part of its
+  dimensions. No setting to switch on: the tag works per dimension and per
+  query, with either :confval:`FILTER_MODE`. Cubes without the tag generate
+  the same SQL as before. The tag is meant for StarRocks; do not set it on
+  ClickHouse. See :ref:`level_keys`.
+
 - **Excel: Label Filters, Value Filters and Top 10** — the three filters of
   the field filter menu work in a PivotTable. **Label Filters**: every item
   of the dialog — equals, begins with, ends with, contains, greater than,

@@ -656,6 +656,31 @@ to share a direct reference to it.
 
       sum(stock.qty) as stock_qty --translation=`Stock Quantity` --semi=`last`
 
+.. tag:: key
+
+   On a dimension attribute: the column of the same dimension table that
+   holds the id of this attribute. In the two-stage SQL form a dimension
+   whose fields in the PivotTable all carry the tag is grouped and filtered
+   by these ids, and the names are added after aggregation — the query a
+   StarRocks materialized view built as "fact joined with dimensions,
+   grouped by ids" can serve. See :ref:`level_keys` for the rules and for
+   the requirements on the ids.
+
+   The value is ``<alias>.<column>`` — one column of the source the field
+   belongs to. When the field is its own id (``calendar.month_id``) or the
+   table has no separate id for it, name the column of the field itself.
+   The tag is accepted on dimension attributes only; a wrong value is
+   reported by the syntax check and ignored by the server. It has no effect
+   in the legacy SQL form.
+
+   Syntax: ``--key=`<alias>.<column>```
+
+   Example:
+
+   .. code-block:: sql
+
+      products.category_name as products_category --hierarchy=`Products` --translation=`Category` --key=`products.category_id`
+
 .. _unified_example:
 
 Unified example

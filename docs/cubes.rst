@@ -1908,6 +1908,132 @@ by the attributes themselves, and the view is matched when the filters and
 axes together cover every dimension the view joins. No fact keys are
 needed in such a view.
 
+If such views store the *ids* of the attributes instead of their names,
+mark the attributes with the :tag:`key` tag — see :ref:`level_keys`.
+
+.. _level_keys:
+
+Level ids for StarRocks materialized views: ``--key``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A StarRocks materialized view built as "fact joined with dimensions" is
+smaller and faster to build when it stores the ids of the attributes
+(``category_id``, ``city_id``) instead of their names. The :tag:`key` tag
+tells XLTable which column holds the id of a dimension attribute:
+
+.. code-block:: sql
+
+   --olap_source Products
+   SELECT
+   --olap_dimensions
+    products.category_name    as products_category    --hierarchy=`Products` --translation=`Category`    --key=`products.category_id`
+   ,products.subcategory_name as products_subcategory --hierarchy=`Products` --translation=`Subcategory` --key=`products.subcategory_id`
+   FROM db.products products
+
+   --olap_source Stores
+   SELECT
+   --olap_dimensions
+    stores.city_name as stores_city --translation=`City` --key=`stores.city_id`
+   FROM db.stores stores
+
+In the two-stage form a dimension marked this way is joined to the fact
+table in stage 1 exactly as written in the cube, and stage 1 groups and
+filters by the ids. For ``Category`` in rows with a filter ``City = Paris``
+stage 1 is:
+
+.. code-block:: sql
+
+   SELECT products.category_id, sum(sales.amount)
+   FROM db.sales sales
+   LEFT JOIN db.products products ON sales.product_id = products.id
+   LEFT JOIN db.stores stores ON sales.store_id = stores.id
+   WHERE stores.city_id IN (17)
+   GROUP BY products.category_id
+
+Stage 2 adds the names: the dimension table, collapsed to one row per id, is
+joined to the aggregated result. StarRocks answers stage 1 from the
+materialized view on its own; XLTable does not need to know which views
+exist.
+
+**When a dimension goes by ids.** There is no setting to switch on. The
+decision is made for every query and for every dimension table, in the
+two-stage form with either :confval:`FILTER_MODE`:
+
+- a dimension goes by ids when every field of it used in the PivotTable — on
+  the axes and in the filters — has the tag. The lowest level needs the tag
+  too if reports use it;
+- if at least one of its fields in the PivotTable has no tag, that dimension
+  follows :confval:`FILTER_MODE` as before; the other dimensions of the same
+  query still go by ids;
+- a cube without the tag generates the same SQL as before.
+
+**Filters.** Selected items become a list of ids of the deepest level the
+filter touches: ``Category = Dairy`` is ``products.category_id IN (7)``,
+``Dairy > Cheese`` is ``products.subcategory_id IN (71)``. XLTable gets the
+ids with one small query on the dimension table per filter; the query goes
+through the shared SQL cache. A PivotTable without filters on a dimension
+sends no extra queries for it. Label Filters and items picked by Value
+Filters or Top 10 on the first field of an axis work the same way. An access
+filter with ``not in`` is written as ``id NOT IN (…) OR id IS NULL``, so
+fact rows with no row in the dimension table keep counting, and the view is
+still used. A list longer than :confval:`FILTER_KEY_LIST_MAX` is written as
+a subquery on the dimension table; StarRocks does not use a materialized
+view for such a query.
+
+The dimension follows :confval:`FILTER_MODE` instead when:
+
+- a Value Filter or Top 10 is set on the second or a deeper field of an axis
+  and both fields belong to this dimension (the filter selects pairs of
+  items);
+- the query is a slicer query that checks which tiles have data.
+
+**Requirements on the dimension table.** XLTable does not check them:
+
+- **One id — one value, in the whole table.** The id must identify the value
+  of the field by itself, not within its parent: a month number 1–12 that
+  repeats in every year is not an id of a month, ``202401`` is. When two
+  values share an id, a filter by one of them admits the rows of both —
+  **including an access filter**: a role that hides region ``North`` shows
+  its rows if ``North`` and another region have the same id. On an axis the
+  whole amount of such an id is shown under the first of its names; the
+  grand total is correct.
+- **Ids are not empty.** On an axis, the amount of a dimension row with an
+  empty id is shown under the empty item — together with the upper levels of
+  the same dimension placed on the axis; the grand total is correct. Under a
+  filter such a row is detected and the measure group is generated in the
+  legacy form for that query.
+- **The join key of the dimension table is unique** — a primary or a unique
+  key.
+
+**Requirements on the materialized view.**
+
+- It is built from the fact table and the dimension tables themselves, with
+  the joins written as in the cube and in the same order. A view built on
+  top of another view is not used for a query to the fact table.
+- It groups by the id of every level that reports use: StarRocks does not
+  know that a subcategory determines its category. Names are not needed.
+- A measure in the view is the same function over the same expression as in
+  the cube (``sum(sales.amount)``). The column of a measure condition
+  (``FILTER (WHERE …)``) is one of the grouping columns of the view.
+- Declare ``foreign_key_constraints`` on the fact table for every dimension
+  table, and a primary or a unique key on the dimension tables. StarRocks
+  then uses the view for a PivotTable that touches any part of its
+  dimensions; without the constraints — only when the query joins all of
+  them.
+- When the fact source of the cube is a database view over a single table,
+  StarRocks uses the materialized view for a part of its dimensions only
+  with ``enable_view_based_mv_rewrite = false``. Check ``EXPLAIN`` of a query
+  with one dimension.
+
+Verified on StarRocks 4.1.3 and 4.1.4.
+
+**Other databases.** The tag is meant for StarRocks. Do not set it on
+ClickHouse: projections cannot join dimension tables, so a query that joins
+them in stage 1 is not served by a projection — keep the default
+``key_list`` there, with projections built by fact keys. On other databases
+the tag brings no gain unless their pre-aggregates are matched to a query
+that joins dimension tables.
+
 .. _validation_debugging:
 
 Validation and debugging

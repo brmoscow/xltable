@@ -770,6 +770,10 @@ Parameter reference
    view when its filters and axes together cover every dimension the view
    joins. Not useful on ClickHouse (projections cannot join).
 
+   A dimension whose fields in the PivotTable all carry the :tag:`key` tag
+   is grouped and filtered by level ids in either mode — see
+   :ref:`level_keys`.
+
    The setting applies to the whole server; a cube definition can override
    it for itself with the :tag:`filter_mode` tag.
 
