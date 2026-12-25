@@ -70,6 +70,16 @@
                 "linux-sso",
                 "when-sign-in-fails"
             ]
+        },
+        "mcp": {
+            "mcp_server": [
+                "server-edition",
+                "one-service-account-many-users-x-effective-user",
+                "mcp-effective-user",
+                "mcp-oauth",
+                "logging-and-cache",
+                "mcp-logging"
+            ]
         }
     };
 

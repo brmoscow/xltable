@@ -270,6 +270,7 @@ documentation as a single file — see :doc:`ai`.
    authentication
    databases
    Warehouse connection page <connection>
+   MCP administration <mcp_server>
    cache
    settings
 
