@@ -390,5 +390,5 @@ Testing and purchasing
   with all features, free for 90 days, for 10 named users, see
   :ref:`obtaining_license`.
 
-For pricing see https://xltable.com/#pricing; for testing and purchasing
+For pricing see https://xltable.com/pricing; for testing and purchasing
 contact us by email help@xltable.com or Telegram https://t.me/XLTable.

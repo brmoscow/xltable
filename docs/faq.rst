@@ -102,7 +102,7 @@ What is the license cost and how long is the evaluation period?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Pricing information is available at:
-https://xltable.com/#pricing
+https://xltable.com/pricing
 
 To evaluate the server, ask for a Server Evaluation license: the regular
 server with all features, free for 90 days, for 10 named users. See

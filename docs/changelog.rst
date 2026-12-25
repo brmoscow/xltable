@@ -6,7 +6,7 @@ Stay up to date with the latest releases by following us on
 
 ------------------------------------------------------------
 
-Version 2.1.9 — 2026-12-22
+Version 2.1.9 — 2026-12-25
 --------------------------
 
 - **StarRocks: materialized views with ids instead of names** — the new
