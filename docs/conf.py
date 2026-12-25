@@ -65,11 +65,13 @@ html_favicon = '_static/xllogo_icon.png'
 html_js_files = [
     ('https://www.googletagmanager.com/gtag/js?id=G-0F2P9FSN3D', {'async': 'async'}),
     'ga.js',
+    # Redirects old links to sections that moved to another page.
+    'moved_anchors.js',
 ]
 
 if OFFLINE:
     html_css_files = ['custom.css']
-    html_js_files = []
+    html_js_files = ['moved_anchors.js']
 
 # Brand color #0060b7 sampled from the XLTable logo. The table header band
 # #dce6f1 is the header fill of an Excel pivot table: tables in the docs

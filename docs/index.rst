@@ -101,8 +101,8 @@ Building cubes and running the server
       :link: cubes
       :link-type: doc
 
-      Measures, dimensions, hierarchies, security roles and
-      drillthrough — plain SQL plus :doc:`Jinja templating <jinja>`;
+      Measures, dimensions, hierarchies, :doc:`calculations`,
+      :doc:`security roles <roles>` and drillthrough — plain SQL plus :doc:`Jinja templating <jinja>`;
       :doc:`cube structure and status <web_cubes>` in the browser.
 
    .. grid-item-card:: :octicon:`list-unordered;1em` Cube definition reference
@@ -251,6 +251,9 @@ documentation as a single file — see :doc:`ai`.
    :hidden:
 
    cubes
+   calculations
+   roles
+   sql_generation
    jinja
    reference
    web_cubes
