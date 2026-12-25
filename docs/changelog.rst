@@ -121,7 +121,9 @@ Version 2.1.8 — 2026-12-14
 - **Access filters name a field outside hierarchies** — a role filter on a
   level of a hierarchy with two or more levels stops the cube from loading
   for that role, with an error naming the field. Add the same column as a
-  separate field and write the filter on it. See :ref:`cube_user_roles`.
+  separate field and write the filter on it. In earlier versions such a
+  filter could show rows outside the role. If you use one, update to this
+  version. See :ref:`cube_user_roles`.
 
 - **Field names are unique in a cube** — a cube in which two fields have the
   same name (the same ``--translation``, or an alias equal to another field's
