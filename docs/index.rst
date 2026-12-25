@@ -280,5 +280,6 @@ documentation as a single file — see :doc:`ai`.
    support
    ai
    changelog
+   changelog_archive
    backlog
    license
